@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<!-- Made with Open Code (AI) for the world -->
+<!-- ============================================================================
+     Network Check - UI preview (all states stacked in one scroll page).
+     Static snapshot: names, numbers and chart curves are examples. After
+     the build with mk_standalone.py this file carries no external files.
+     ============================================================================ -->
+<html lang="en" data-theme="dark">
+<head>
+<!--
+    This preview is FULLY STANDALONE: the whole CSS chain is inlined,
+    every image/favicon is a data URI, external scripts (JSZip) are
+    embedded. It needs no network and no other files. Rebuild it with
+    mk_standalone.py (see NOTES/AGENTS.md).
+    -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Check - UI preview</title>
+  <script type="text/javascript">
+    (function(){
+      var theme = localStorage.getItem('theme');
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <style>
+
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  BASE.LAYOUT.CSS                                                                      */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This is the MAIN and ONLY file that your HTML pages load                             */
+/*  (one single <link> tag in the <head> of every page).                                 */
+/*  It does NOT contain any styles on its own. Instead, it loads                         */
+/*  ("imports") all other CSS files in a specific order.                                 */
+/*                                                                                       */
+/*  The order matters! Later files are loaded AFTER earlier ones, so                     */
+/*  rules further down can override rules further up.                                   */
+/*                                                                                       */
+/*  LOAD ORDER GRAPHIC:                                                                  */
+/*                                                                                       */
+/*     YOUR HTML PAGE                                                                    */
+/*          |                                                                            */
+/*          v  (contains only ONE <link> tag)                                            */
+/*                                                                                       */
+/*     base.layout.css   <-  this file                                                   */
+/*          |                                                                            */
+/*          |  (loads the 6 files below, in this order)                                  */
+/*          |                                                                            */
+/*          +------------->  1. base.min.css           framework base (YAML)             */
+/*          +------------->  2. screen.basemod.css     background, columns, themes       */
+/*          +------------->  3. screen.content.css     fonts, headings, text             */
+/*          +------------->  4. my-design-general.css  THE SHARED DESIGN (never edit)    */
+/*          +------------->  5. custom.css             YOUR OWN styles (edit)            */
+/*          +------------->  6. screen.responsive.css  phones + small screens            */
+/*                                                                                       */
+/*     The order matters: files further down are loaded later                            */
+/*     and can override the rules of the files above them.                               */
+/*                                                                                       */
+/*     "my-design-general.css" is the same file in every project of this                 */
+/*     project family (public, private, template, favicon tool). It holds the            */
+/*     shared look and is copied byte-for-byte into each project. Changes to it           */
+/*     have to be copied back to ALL projects. "custom.css" may overrule it               */
+/*     when a project needs its own look.                                                */
+/*                                                                                       */
+/*  If you ever add a new CSS file of your own (e.g. my-styles.css), simply add a       */
+/*  new @import line for it below, AFTER the "Add your own" comment.                     */
+/*      @import url(my-styles.css);                                                      */
+/*  ===================================================================================== */
+
+/* Import 1: Core layout (must be loaded first) */
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  BASE.MIN.CSS                                                                         */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file contains the core layout of the YAML template framework.                  */
+/*  It is needed by the website and is loaded automatically through                       */
+/*  "base.layout.css" (see the @import at the top of that file).                         */
+/*                                                                                       */
+/*  IMPORTANT - PLEASE READ BEFORE EDITING:                                              */
+/*  - You normally do NOT need to change anything in here. Your own styles belong in     */
+/*    "custom.css". Only touch this file if you really know what you are doing.           */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*                                                                                       */
+/*  ===================================================================================== */
+
+/* ------------------------------------------------------------------ */
+/*  1. GLOBAL BASE STYLES (applies to everything on every page)      */
+/* ------------------------------------------------------------------ */
+/*  The rules in this section give every page a clean, simple start:  */
+/*  no unnecessary spacing, readable text, helpful cursor symbols     */
+/*  and special handling for small helper classes such as "ym-clear-  */
+/*  fix" (used to stop floating elements from overlapping).            */
+@media all {
+
+	/* Reset: every element starts without margin or padding.          */
+	/* This makes spacing consistent across all browsers.               */
+	* { margin:0; padding:0; }
+
+	option { padding-left:.4em; }
+
+	select { padding:1px; }
+
+	/* Workaround for very old and outdated Internet Explorer versions. */
+	* html body * { overflow:visible; }
+
+	/* The page background is white and the text is black, read from    */
+	/* left to right.                                                   */
+	body { font-size:100%; background:#fff; color:#000; text-align:left; }
+
+	/* Remove the outline that some browsers draw around the target     */
+	/* element whenever the page is loaded using an anchor link.        */
+	div:target { outline:0 none; }
+
+	/* Modern HTML5 layout elements are displayed as normal blocks.     */
+	article, aside, details, figcaption, figure,
+	footer, header, hgroup, nav, section { display:block; }
+
+	/* Media elements (audio/video) are inline so they flow with text.  */
+	audio, canvas, video { display:inline-block; }
+	audio:not([controls]) { display:none; }
+
+	/* Anything marked with "hidden" is never shown.                    */
+	[hidden] { display:none; }
+
+	/* Search inputs use the native browser look.                       */
+	input[type="search"] { -webkit-appearance:textfield; }
+	input[type="search"]::-webkit-search-decoration { -webkit-appearance:none; }
+
+	/* Images and fieldsets get no border by default.                   */
+	fieldset, img { border:0 solid; }
+
+	/* Standard spacing for lists and description lists.                */
+	ul, ol, dl { margin:0 0 1em 1em; }
+	li { line-height:1.5em; margin-left:.8em; }
+
+	dt { font-weight:bold; }
+	dd { margin:0 0 1em .8em; }
+	blockquote { margin:0 0 1em .8em; }
+
+	/* Quotations use no quotation marks.                               */
+	q { quotes:none; }
+	blockquote:before, blockquote:after,
+	q:before, q:after { content:''; content:none; }
+
+	/* Tables collapse their borders into one line.                     */
+	table { border-collapse:collapse; border-spacing:0; }
+
+	/* Helper class "ym-clearfix": used after floating content to       */
+	/* stop the following content from wrapping around the floats.      */
+	.ym-clearfix:before { content:""; display:table; }
+	.ym-clearfix:after {
+		clear:both; content:".";
+		display:block; font-size:0; height:0; visibility:hidden;
+	}
+
+	/* Helper classes to contain floating content.                      */
+	.ym-contain-dt { display:table; width:100%; overflow:visible; }
+	.ym-contain-oh { overflow:hidden; width:100%; display:block; }
+	.ym-contain-fl { float:left; width:100%; }
+
+	/* Accessibility helpers: elements are moved far off-screen so      */
+	/* they stay invisible but still readable by screen readers.        */
+	.ym-skip, .ym-hideme {
+		position:absolute; top:-32768px; left:-32768px;
+	}
+	.ym-skip:focus, .ym-skip:active { position:static; top:0; left:0; }
+
+	/* Skip-link navigation (tab through to jump to the main content).  */
+	.ym-skiplinks {
+		position:absolute; top:0; left:-32768px;
+		z-index:1000; width:100%; margin:0; padding:0;
+		list-style-type:none;
+	}
+	.ym-skiplinks .ym-skip:focus,
+	.ym-skiplinks .ym-skip:active { left:32768px; outline:0 none; position:absolute; width:100%; }
+
+	/* ====================== */
+	/*  ADD YOUR OWN RULES:   */
+	/*  Add global (everywhere) styles here, e.g.:                      */
+	/*  body { background:#eee; }                                       */
+	/*  h1 { color:red; }                                               */
+	/* ====================== */
+}
+
+/* ------------------------------------------------------------------ */
+/*  2. COLUMN LAYOUT  (screen and projector only)                     */
+/* ------------------------------------------------------------------ */
+/*  These rules build the three-column layout used on normal screens.  */
+/*  The current pages use the columns "ym-column" and "ym-col3" plus   */
+/*  the inner box "ym-cbox". The widths here are the FRAMEWORK default */
+/*  (col1 = left side, col2 = right side, col3 = middle/main column).  */
+@media screen, projection {
+
+	/* The column wrapper is displayed as a table so all three columns  */
+	/* sit next to each other and are equally tall.                     */
+	.ym-column { display:table; width:100%; }
+
+	/* Left column (col1) and right column (col2) each take 20% width.  */
+	.ym-col1 { float:left; width:20%; }
+	.ym-col2 { float:right; width:20%; }
+
+	/* Middle column (col3) fills the remaining 60% between both.       */
+	.ym-col3 { width:auto; margin:0 20%; }
+
+	/* Inner padding used inside the columns.                           */
+	.ym-cbox { padding:0 10px; }
+	.ym-cbox-left  { padding:0 10px 0 0; }
+	.ym-cbox-right { padding:0 0 0 10px; }
+
+	/* Hide the clearing helper on modern browsers (no longer needed).  */
+	.ym-ie-clearing { display:none; }
+
+	/* "ym-grid": an alternative layout for a row of column-blocks.     */
+	.ym-grid {
+		display:table; width:100%; table-layout:fixed;
+		list-style-type:none;
+		padding-left:0; padding-right:0; margin-left:0; margin-right:0;
+	}
+
+	/* Left and right grid blocks.                                      */
+	.ym-gl { float:left; margin:0; }
+	.ym-gr { float:right; margin:0 0 0 -5px; }
+
+	/* Predefined grid column widths.                                   */
+	.ym-g20 { width:20%; }
+	.ym-g25 { width:25%; }
+	.ym-g33 { width:33.333%; }
+	.ym-g38 { width:38.2%; }
+	.ym-g40 { width:40%; }
+	.ym-g50 { width:50%; }
+	.ym-g60 { width:60%; }
+	.ym-g62 { width:61.8%; }
+	.ym-g66 { width:66.666%; }
+	.ym-g75 { width:75%; }
+	.ym-g80 { width:80%; }
+
+	/* Inner padding for grid boxes.                                    */
+	.ym-gbox { padding:0 10px; }
+	.ym-gbox-left  { padding:0 10px 0 0; }
+	.ym-gbox-right { padding:0 0 0 10px; }
+
+	/* "ym-equalize": makes all grid columns equally tall, regardless   */
+	/* of how much content each one contains.                           */
+	.ym-equalize { overflow:hidden; }
+	.ym-equalize > [class*="ym-g"] {
+		display:table-cell; float:none; margin:0; vertical-align:top;
+	}
+	.ym-equalize > [class*="ym-g"] > [class*="ym-gbox"] {
+		padding-bottom:10000px; margin-bottom:-10000px;
+	}
+
+	/* ====================== */
+	/*  ADD YOUR OWN RULES:   */
+	/*  Add extra column / page-width styles here, e.g.:                */
+	/*  .ym-col3 { background:#fff; }                                   */
+	/* ====================== */
+}
+
+/* ------------------------------------------------------------------ */
+/*  3. FORM STYLING  (screen only)                                    */
+/* ------------------------------------------------------------------ */
+/*  Extra styling helper classes for building fancy forms (class       */
+/*  "ym-form"), usable together with the stylesheet "gray-theme.css".  */
+/*  These rules are NOT used by the current pages, but are kept here   */
+/*  so they stay available if needed in the future.                     */
+@media all {
+
+	/* Keep the form and its fieldsets from overflowing.               */
+	.ym-form, .ym-form fieldset { overflow:hidden; }
+
+	/* Form rows are positioned relative so inner elements can be         */
+	/* moved around with absolute positioning.                            */
+	.ym-form div { position:relative; }
+	.ym-form label,
+	.ym-form .ym-message { position:relative; display:block; }
+	.ym-form .ym-fbox-check label { display:inline; }
+
+	/* Use a text cursor in text fields and a pointer on clickable       */
+	/* elements (checkboxes, radio buttons, selects, labels).              */
+	.ym-form input, .ym-form textarea { cursor:text; }
+	.ym-form input[type="checkbox"],
+	.ym-form input[type="radio"],
+	.ym-form select,
+	.ym-form label { cursor:pointer; }
+
+	.ym-form textarea { overflow:auto; }
+
+	/* Hidden inputs (e.g. anti-spam fields) are never shown.           */
+	.ym-form input[type=hidden] { display:none!important; }
+
+	/* Clear helper on every form row (before/after pseudo elements).     */
+	.ym-form .ym-fbox-text:before,
+	.ym-form .ym-fbox-select:before,
+	.ym-form .ym-fbox-check:before,
+	.ym-form .ym-fbox-button:before { content:""; display:table; }
+	.ym-form .ym-fbox-text:after,
+	.ym-form .ym-fbox-select:after,
+	.ym-form .ym-fbox-check:after,
+	.ym-form .ym-fbox-button:after {
+		clear:both; content:".";
+		display:block; font-size:0; height:0; visibility:hidden;
+	}
+
+	/* Standard width for form fields inside a "ym-form".               */
+	.ym-form select,
+	.ym-form input,
+	.ym-form textarea { display:block; position:relative; width:58.5%; }
+
+	/* Checkboxes and buttons are shown inline with auto width.         */
+	.ym-form .ym-fbox-check input { display:inline; width:auto; }
+	.ym-form .ym-fbox-button input { display:inline; overflow:visible; width:auto; }
+
+	.ym-form .ym-fbox-check input:focus,
+	.ym-form .ym-fbox-check input:hover,
+	.ym-form .ym-fbox-check input:active { border:0 none; }
+
+	/* Form layouts "ym-full" (full width) ...                            */
+	.ym-full .ym-fbox-select select,
+	.ym-full .ym-fbox-text input,
+	.ym-full .ym-fbox-text textarea { width:94.2%; margin-right:-3px; }
+	.ym-full .ym-fbox-select select { width:94.8%; }
+
+	/* ... and "ym-columnar" (label left, field right).                  */
+	.ym-columnar .ym-fbox-text label,
+	.ym-columnar .ym-fbox-select label { display:inline; float:left; width:30%; }
+	.ym-columnar .ym-fbox-check { position:relative; }
+	.ym-label { display:block; }
+	.ym-columnar .ym-fbox-check .ym-label { position:absolute; top:0; }
+	.ym-columnar .ym-fbox-check input,
+	.ym-columnar .ym-error .ym-message { margin-left:30%; }
+	.ym-columnar fieldset .ym-fbox-button,
+	fieldset.ym-columnar .ym-fbox-button { padding-left:30%; }
+	.ym-columnar .ym-fbox-select select,
+	.ym-columnar .ym-fbox-text input,
+	.ym-columnar .ym-fbox-text textarea { float:left; width:67.2%; margin-right:-3px; }
+	.ym-columnar .ym-fbox-select select { width:68.8%; }
+	.ym-fbox-select select { width:60%; }
+
+	/* ====================== */
+	/*  ADD YOUR OWN RULES:   */
+	/*  Add extra form styles here.                                     */
+	/* ====================== */
+}
+
+/* Import 2: Basic page appearance (background, column sizes, themes, noscript box) */
+
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  SCREEN.BASEMOD.CSS                                                                   */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file sets up the basic look of every page:                                      */
+/*  • The Dark / Light theme colours (stored in CSS variables)                            */
+/*  • Page background and the full-width content panel                                    */
+/*  • The width of the main middle column (ym-col3)                                       */
+/*  • The "noscript" warning box (shown when the visitor has JavaScript turned off)      */
+/*  • The "skiplink-anchor" helper (invisible link targets used for accessibility)       */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*  ===================================================================================== */
+
+
+/* ===================================================================================== */
+/*  GENERAL APPEARANCE  (page background, spacing and column layout)                     */
+/*  ===================================================================================== */
+/*  These styles define the page background, body spacing and column layout.              */
+/*  All new styles can be added below inside this @media screen block.                    */
+/*  ===================================================================================== */
+@media screen
+{
+
+	/* ========================================================================== */
+	/*  THEME COLORS (Dark and Light)                                             */
+	/*  ========================================================================== */
+	/*  This page can switch between a DARK theme (default) and a LIGHT theme.    */
+	/*  All colors are stored in "variables" (--name). Everywhere below, the     */
+	/*  keyword "var(--name)" is used instead of a fixed color value.            */
+	/*                                                                           */
+	/*  The DARK values are written on "html" and are therefore the DEFAULT.     */
+	/*  The LIGHT values are written on "html[data-theme='light']" and are only  */
+	/*  used when the visitor clicks the theme switch button.                    */
+	/*                                                                           */
+	/*  To change a color, just edit the number behind a variable name.         */
+	/* ========================================================================== */
+
+	/* --- DARK theme (default) -------------------------------------------------- */
+	html {
+		--bg:          #0b0e14;   /* whole page background                       */
+		--bg-glow:     #121623;   /* subtle colour glow behind the content       */
+		--surface:     #151a26;   /* main content panel                          */
+		--surface-2:   #1c2233;   /* cards / tiles inside the panel              */
+		--surface-3:   #252d42;   /* hover state of a card / tile                */
+		--border:      #2b3448;   /* thin lines between elements                 */
+		--text:        #dfe6f1;   /* normal text                                 */
+		--text-muted:  #8d98ab;   /* small / dimmed text                         */
+		--heading:     #f2f6fc;   /* headings (h1 - h6)                          */
+		--accent:      #4da3ff;   /* links, focus, highlights (blue)             */
+		--accent-soft: #1d3a5f;   /* soft accent background (buttons, tiles)     */
+		--accent-text: #0b0e14;   /* text placed ON TOP of accent-coloured boxes  */
+		--danger:      #ff6b6b;   /* warnings / danger messages                  */
+		--danger-soft: #3a2026;   /* warning box background                      */
+		/* The root element ALSO gets the page colour – otherwise the browser may   */
+		/* keep white edges around the body background (background does not fill   */
+		/* the whole screen). This guarantees the canvas is always fully theamed.  */
+		background-color: var(--bg);
+	}
+
+	/* --- LIGHT theme (used only after clicking the theme switch) ------------- */
+	html[data-theme='light'] {
+		--bg:          #eef1f7;
+		--bg-glow:     #e2e7f1;
+		--surface:     #ffffff;
+		--surface-2:   #f6f8fc;
+		--surface-3:   #eef2f9;
+		--border:      #d7dee9;
+		--text:        #1d2430;
+		--text-muted:  #5f6b7a;
+		--heading:     #10131a;
+		--accent:      #0969da;
+		--accent-soft: #d6e6ff;
+		--accent-text: #062a55;
+		--danger:      #cf222e;
+		--danger-soft: #fff0f1;
+		/* See above: the root element also gets the page colour. */
+		background-color: var(--bg);
+	}
+
+
+	/* --- Page background and padding ------------------------------------------------ */
+	/* Full-height scroll bar so the page always looks the same on every screen.       */
+	body { overflow-y:scroll; }
+
+	/* The page background uses the "--bg" theme variable, so it changes automatically   */
+	/* when the visitor switches between Dark and Light. The page fills the whole       */
+	/* screen (no extra margin at the top/bottom any more).                             */
+	body {
+		background: var(--bg);
+		background-image: radial-gradient(circle at 50% -10%, var(--bg-glow), var(--bg) 60%);
+		background-attachment: fixed;
+		color: var(--text);
+	}
+
+
+	/* --- Main column (ym-col3): full width on big screens ------------------- */
+	/* The old layout left big empty margins on the left and right. Now the     */
+	/* content uses the full width of the screen. On very wide monitors it is   */
+	/* capped at a max width so lines of text stay easy to read, and the whole  */
+	/* panel is centred.                                                        */
+	.ym-column { display:block; width:100%; }
+	.ym-col3 {
+		display:block;
+		width:100%;
+		max-width:1400px;
+		margin:0 auto;
+		padding:1.5rem 1rem 2.5rem 1rem;
+		box-sizing:border-box;
+	}
+
+	/* The content panel itself: a rounded card sitting on the page background. */
+	.ym-cbox {
+		background: var(--surface);
+		border:1px solid var(--border);
+		border-radius:14px;
+		padding:1.75rem 2rem 2.5rem 2rem;
+		box-shadow: 0 10px 40px rgba(0,0,0,.35);
+		min-height:60vh;
+	}
+
+
+	/* --- "noscript" warning box ------------------------------------------------------ */
+	/* The HTML contains a <noscript> block. This box is only shown if the visitor has   */
+	/* JavaScript turned OFF (which would break most interactive features).              */
+	noscript {
+		display:block;
+		overflow:hidden;
+		width:auto;
+	}
+
+	/* The inner box inside the warning message.                                        */
+	noscript div {
+		padding:5px 7px;
+		border:3px solid var(--danger);
+		margin:0 0 1em 0;
+		background:#ffe4e4;
+	}
+
+	/* The specific warning class ".jswarn-global" gets a more prominent look.           */
+	noscript.jswarn-global div {
+		background: var(--danger-soft);
+		color: var(--danger);
+		margin:0; border:0;
+		border-top:6px solid var(--danger);
+		border-bottom:6px solid var(--danger);
+	}
+
+
+	/* --- Skip-link anchor (accessibility helper) ------------------------------------- */
+	/* Some users navigate websites using the TAB key on their keyboard. To help them,   */
+	/* the page contains invisible link targets (<a id="top" class="skiplink-anchor">)  */
+	/* at the very top. They are placed far off-screen using the same trick you'll find  */
+	/* in "base.min.css" (ym-skip class). This rule ensures the anchor still exists in   */
+	/* the layout but remains invisible.                                                */
+	.skiplink-anchor {
+		display:block !important;
+		border:0 none !important;
+		margin:0 !important;
+		padding:0 !important;
+		background:transparent !important;
+		outline:0 none !important;
+		line-height:0 !important;
+		height:0 !important;
+		font-size:0 !important;
+		overflow:hidden !important;
+	}
+
+
+	/* ====================================================================================== */
+	/*  ADD YOUR OWN RULES:                                                                  */
+	/*  Add new styles below this line. For example:                                          */
+	/*                                                                                       */
+	/*    .my-box { background: #f0f0f0; border: 1px solid #ccc; padding: 20px; }            */
+	/*                                                                                       */
+	/*  Everything you write inside this @media screen block applies to screens of   */
+	/*  all sizes (mobile, tablet, desktop).                                          */
+	/* ====================================================================================== */
+
+}
+
+/* Import 3: Text and heading styles (typography) */
+
+
+/* Made with Open Code (AI) for the world */
+/* ===================================================================================== */
+/*  SCREEN.CONTENT.CSS                                                                   */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file controls all TEXT STYLING across the site:                                 */
+/*  • Which font is used and how big the text is                                        */
+/*  • Headings (h1 through h6)                                                          */
+/*  • Paragraph spacing                                                                */
+/*  • Bold text                                                                        */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*  ===================================================================================== */
+
+/* ===================================================================================== */
+/*  FONT AND TEXT SIZE  (applies to every page)                                         */
+/*  ===================================================================================== */
+/*  These rules make sure all text on the site looks consistent. Every element starts    */
+/*  with the same base size (16px), and then each heading, paragraph, etc. is scaled    */
+/*  relative to that. The measurement unit "em" means "relative to the parent element".  */
+/*  For example: 1.5em = 1.5 times the size of the parent text.                         */
+/*  ===================================================================================== */
+
+@media all
+{
+
+	/* Every HTML element's font size is reset to 100% (= 16 pixels). This makes the   */
+	/* spacing in em-units work predictably.                                             */
+	html * { font-size:100.01%; }
+
+	/* The body (the visible page) uses a clean sans-serif font. 87.5% = 14px, which   */
+	/* is a comfortable reading size. The text color #444 (dark grey) is easy on the     */
+	/* eyes. The "-webkit-text-size-adjust" stops mobile browsers from enlarging the     */
+	/* text against the user's will.                                                     */
+	body {
+		font-family: Arial, Helvetica;
+		font-size:87.50%;     /* = 14px when the base is 16px */
+		color: var(--text);
+		-webkit-text-size-adjust:100%;
+	}
+
+
+	/* --- Headings (h1 to h6) -------------------------------------------------------- */
+	/* Headings are the most important text elements (page titles, sections, etc.).     */
+	/* They all use the same clean font but differ in size: h1 is biggest, h6 smallest. */
+	/* The "margin" values create some space above each heading.                        */
+	/* The heading colour uses the "--heading" theme variable, so it changes            */
+	/* automatically between Dark and Light.                                             */
+
+	h1,h2,h3,h4,h5,h6 {
+		font-family: Arial, Helvetica;
+		font-weight: 400;
+		color: var(--heading);
+		margin:0;
+	}
+
+	h1 {
+		font-size:350%;            /* biggest title: 3.5x the body text size */
+		line-height: 0.8571em;     /* controls the height of one line of text */
+		margin: 0.4286em 0 0;
+	}
+
+	h2 {
+		font-size:250%;
+		line-height: 1.2em;
+		margin: 0.6em 0 0 0;
+	}
+
+	h3 {
+		font-size:175%;
+		line-height: 0.8571em;
+		margin:0.8571em 0 0 0;
+	}
+
+	h4 {
+		font-size:133.33%;
+		line-height: 1.125em;
+		margin:1.125em 0 0 0;
+	}
+
+	h5 {
+		font-size:116.67%;
+		line-height: 1.2857em;
+		margin: 1.2857em 0 0 0;
+	}
+
+	h6 {
+		font-weight: bold;
+		font-size:100%;
+		line-height: 1.5em;
+		margin: 1.5em 0 0 0;
+	}
+
+
+	/* --- Paragraphs ----------------------------------------------------------------- */
+	/* A small gap appears before each paragraph (margin-top: 1.5em) so they are easy   */
+	/* to read. The line-height (1.5em) makes sure lines inside a paragraph have enough */
+	/* space between them.                                                              */
+
+	p {
+		font-size:1em;
+		line-height:1.5em;
+		margin: 1.5em 0 0 0;
+	}
+
+
+	/* --- Bold text ------------------------------------------------------------------ */
+	/* Both <strong> and <b> tags make text bold. The link styling (blue, underlined)    */
+	/* is handled in "custom.css".                                                       */
+
+	strong, b { font-weight:bold; }
+
+
+	/* ====================================================================================== */
+	/*  ADD YOUR OWN RULES:                                                                  */
+	/*  Add new text styles below this line. For example:                                     */
+	/*                                                                                       */
+	/*    .intro { font-size: 1.2em; font-style: italic; }                                   */
+	/*    .small { font-size: 0.85em; color: #888; }                                         */
+	/*    h1 { color: #5D3318; }   /* change heading color */                                */
+	/*                                                                                       */
+	/*  Everything you write inside this @media all block will apply on screen AND on paper. */
+	/* ====================================================================================== */
+
+}
+
+/* Import 4: THE SHARED DESIGN – this file is identical in every project, never edit it here */
+
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  MY-DESIGN-GENERAL.CSS                                                                 */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file is the SHARED DESIGN SYSTEM of the WoL project family.                     */
+/*  It contains every rule that is IDENTICAL in all projects:                            */
+/*    • the links, the page header and the theme switch,                                */
+/*    • the buttons, the device cards and their status boxes,                           */
+/*    • the login overlay, the modals and the big status circle.                         */
+/*                                                                                       */
+/*  This file is copied BYTE-FOR-BYTE into every project (public, private,               */
+/*  template, favicon tool). NEVER change it in only one project.                        */
+/*  When you want to change a shared look, edit this file and copy it                     */
+/*  to all four projects again.                                                          */
+/*                                                                                       */
+/*  Rules that belong to ONE project only (e.g. the navigation tiles of the              */
+/*  private start page) live in that project's own "custom.css" – never here.            */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file),           */
+/*  BEFORE "custom.css". So a project may overrule a shared rule in its own              */
+/*  custom.css when it needs a different look.                                            */
+/*  ===================================================================================== */
+
+/* ===================================================================================== */
+/*  LINKS                                                                                */
+/*  ===================================================================================== */
+/*  A link has four different states. They are kept as four separate rules so you       */
+/*  can change each one individually. The colour uses the "--accent" theme variable.     */
+
+/* :link = a link the visitor has never clicked on. */
+a:link {
+    color: var(--accent);
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+/* :visited = a link the visitor has already opened in the past. */
+a:visited {
+    color: var(--accent);
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+/* :hover = the mouse cursor is currently hovering over the link. */
+a:hover {
+    color: var(--accent);
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+/* :active = the link is being pressed/clicked right now. */
+a:active {
+    color: var(--accent);
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+/* ===================================================================================== */
+/*  PAGE HEADER + THEME SWITCH                                                           */
+/*  ===================================================================================== */
+/*  At the very top of every page there is a small header bar.                           */
+
+.page-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+    margin-bottom:1.75rem;
+    padding-bottom:1rem;
+    border-bottom:1px solid var(--border);
+}
+
+/* The clickable button that switches between Dark and Light.                       */
+/* The button shows an icon instead of text:                                        */
+/*   • A MOON while the page is in the dark theme (standard)                        */
+/*   • A SUN while the page is in the light theme                                   */
+/* The icons are two little SVG files that live in                                 */
+/* "systemdata/images/Buttons_etc/" (sun.svg and moon.svg).                         */
+
+.theme-toggle {
+    cursor:pointer;
+    border:1px solid var(--border);
+    background:var(--surface-2);
+    color:var(--text);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    padding:0;
+    border-radius:8px;
+    transition: background .15s ease, border-color .15s ease;
+}
+.theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Both icons are 18x18 pixels inside the button. */
+.theme-toggle .theme-icon {
+    width:18px;
+    height:18px;
+    display:block;
+}
+
+/* The sunrise icons are drawn BLACK. On the dark theme we have to flip them to      */
+/* white ("invert"), otherwise we could not see them. */
+.theme-toggle .theme-icon { filter: invert(1); }
+
+/* In the light theme the icons stay black (no filter). */
+html[data-theme='light'] .theme-toggle .theme-icon { filter: none; }
+
+/* Dark theme (default): show the MOON, hide the SUN. */
+.theme-toggle .theme-sun { display:none; }
+
+/* Light theme: show the SUN, hide the MOON. */
+html[data-theme='light'] .theme-toggle .theme-moon { display:none; }
+html[data-theme='light'] .theme-toggle .theme-sun  { display:block; }
+
+/* ===================================================================================== */
+/*  PAGE TITLES                                                                          */
+/*  ===================================================================================== */
+/*  The big title at the top of the content.                                             */
+
+.page-title {
+    font-size:1.9rem;
+    font-weight:700;
+    margin:0 0 .25rem 0;
+    color: var(--heading);
+}
+
+/* ===================================================================================== */
+/*  BUTTONS (submit inputs)                                                              */
+/*  ===================================================================================== */
+/*  The submit button of the login form gets its look here.                             */
+
+input[type="submit"] {
+    cursor:pointer;
+    font-family: inherit;
+    font-size:1rem;
+    font-weight:600;
+    color: var(--accent-text) !important;
+    background: var(--accent) !important;
+    border:1px solid transparent !important;
+    border-radius:8px;
+    padding:.6rem 1.4rem;
+    height:auto !important;
+    transition: filter .12s ease, transform .12s ease;
+}
+input[type="submit"]:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* ===================================================================================== */
+/*  PAGE FOOTER                                                                          */
+/*  ===================================================================================== */
+/*  Small, unobtrusive line at the bottom of every page.                                 */
+
+.page-footer {
+    margin-top:3rem;
+    padding-top:1.25rem;
+    border-top:1px solid var(--border);
+    text-align:center;
+    font-size:.85rem;
+    color: var(--text-muted);
+}
+
+/* ===================================================================================== */
+/*  LOGIN OVERLAY (real PHP login)                                                       */
+/*  ===================================================================================== */
+/*  The full-screen cover that asks for the credentials.                                */
+
+.login-overlay {
+    position:fixed;
+    top:0; left:0; right:0; bottom:0;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: var(--bg);
+    padding:1rem;
+}
+
+/* The card on top of the cover, asking for the credentials. */
+.login-box {
+    width:100%;
+    max-width:320px;
+    background: var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:2rem 2rem 1.75rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.login-title {
+    font-size:1.15rem;
+    font-weight:600;
+    letter-spacing:.03em;
+    color: var(--heading);
+    margin-bottom:1.5rem;
+}
+
+.login-label {
+    display:block;
+    font-size:.85rem;
+    color: var(--text-muted);
+    margin:0 0 .3rem 0;
+}
+
+.login-input {
+    width:100%;
+    box-sizing:border-box;
+    padding:.6rem .8rem;
+    margin-bottom:1rem;
+    font-size:1rem;
+    font-family:inherit;
+    color: var(--text);
+    background: var(--surface-3);
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+.login-input:focus {
+    outline:none;
+    border-color: var(--accent);
+}
+
+.login-box input[type="submit"] {
+    width:100%;
+    margin-top:.5rem;
+}
+
+.login-error {
+    color: var(--danger);
+    font-size:.9rem;
+    margin:0 0 .75rem 0;
+}
+
+/* ===================================================================================== */
+/*  CONFIRMATION DIALOG ("really shut down?")                                            */
+/*  ===================================================================================== */
+/*  A small dialog in the middle of the screen, over a dimmed cover. It is
+     used by every project before the shutdown command is sent via SSH. */
+
+/* The dimmed cover behind the dialog. */
+.modal-overlay {
+    position:fixed;
+    top:0; left:0; right:0; bottom:0;
+    z-index:9998;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.55);
+    padding:1rem;
+}
+/* Without this rule the "display:flex" above would override the
+   "hidden" attribute ("display:none"). */
+.modal-overlay[hidden] { display:none; }
+
+/* The card in the middle. */
+.modal-box {
+    width:100%;
+    max-width:340px;
+    background: var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1.5rem 1.5rem 1.25rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+
+.modal-title {
+    margin:0 0 1rem 0;
+    font-size:1.15rem;
+    font-weight:600;
+    color: var(--heading);
+}
+
+/* Button row at the bottom of the dialog. */
+.modal-actions {
+    display:flex;
+    gap:.75rem;
+    margin-top:.5rem;
+}
+.modal-actions input[type="button"] {
+    flex:1;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:.95rem;
+    font-weight:600;
+    padding:.6rem 1rem;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:var(--surface-3);
+    color:var(--text);
+}
+.modal-actions input[type="button"]:hover {
+    border-color: var(--accent);
+}
+
+/* The question text ("..." really shut down?). */
+.modal-text {
+    margin:0 0 1rem 0;
+    font-size:.95rem;
+    color: var(--text-muted);
+}
+
+/* The cancel button of the dialog: red frame and red text; while hovering
+   or clicking it turns solid red with white text. (The confirm button –
+   the one that really shuts down or restarts – is green: see .ok below.) */
+.modal-actions input[type="button"].danger {
+    border-color: var(--danger);
+    color: var(--danger);
+    transition: background .15s ease, color .15s ease;
+}
+.modal-actions input[type="button"].danger:hover,
+.modal-actions input[type="button"].danger:focus-visible,
+.modal-actions input[type="button"].danger:active {
+    background: var(--danger);
+    color:#ffffff;
+}
+
+/* The success button of the dialog (the one that really shuts down or
+   restarts). Green frame and green text; while hovering or clicking it
+   turns solid green with white text. */
+.modal-actions input[type="button"].ok {
+    border-color:#2cc05a;
+    color:#2cc05a;
+    transition: background .15s ease, color .15s ease;
+}
+.modal-actions input[type="button"].ok:hover,
+.modal-actions input[type="button"].ok:focus-visible,
+.modal-actions input[type="button"].ok:active {
+    background:#2cc05a;
+    color:#ffffff;
+}
+
+/* ===================================================================================== */
+/*  DEVICE CARDS (used by the private WoL page and the multi-device view)                */
+/*  ===================================================================================== */
+/*  Each device sits in its own card: the name on the left, the status box and           */
+/*  the start button on the right.                                                       */
+
+.device-card {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+    background: var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1rem 1.25rem;
+    margin-bottom:1rem;
+    transition: border-color .12s ease;
+}
+.device-card:hover { border-color: var(--accent); }
+
+/* The device name (the <h3> inside the card). */
+.device-name {
+    margin:0 !important;
+    font-size:1.15rem;
+    font-weight:600;
+    color: var(--heading);
+}
+
+/* ----- Status box (left of the start button) ----- */
+
+/* Shows the current status of a device ("offline", "waiting for response",
+   "woken", "online"). The little dot on the left changes its colour with
+   the status. The script updates box and button every 5 seconds. */
+.device-status {
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    height:40px;
+    box-sizing:border-box;
+    padding:0 .8rem;
+    background:transparent;
+    border:1px dashed var(--border);
+    border-radius:8px;
+    font-size:.9rem;
+    color: var(--text-muted);
+    white-space:nowrap;
+}
+
+/* The button + status are wrapped in ".device-actions" so they stay
+   together as one group on the right side of the row. On phones they
+   stack: button on top, status underneath (see screen.responsive.css). */
+.device-actions {
+    display:flex;
+    align-items:center;
+    gap:.75rem;
+}
+
+/* ===================================================================================== */
+/*  STATUS PAGE (the big status circle)                                                  */
+/*  ===================================================================================== */
+/*  The public status page (index.php) and the template status page show a big          */
+/*  circle that displays the device state and works as the start button.                 */
+
+.status-page {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* Title "Device state": underlined, centered, bold. */
+.status-title {
+    text-align:center;
+    text-decoration:underline;
+    font-size:1.9rem;
+    font-weight:700;
+    margin:0 0 2.25rem 0;
+    color: var(--heading);
+}
+
+/* ----- Large status circle ----- */
+
+/* The whole circle is the start button. */
+.big-circle {
+    position:relative;
+    width:300px;
+    height:300px;
+    margin:0 auto;
+    border-radius:50%;
+    overflow:hidden;
+    cursor:pointer;
+}
+.big-circle:hover {
+    filter:brightness(1.06);
+}
+
+/* The ring is the outer 18-pixel edge of the circle (it is cut out of the
+   disc via a mask). Size and color depend on the state. */
+.big-ring {
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    border-radius:50%;
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 17px));
+            mask:radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 17px));
+}
+
+/* The dark disc in the middle with the status text. */
+.big-core {
+    position:absolute;
+    top:18px; left:18px; right:18px; bottom:18px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-size:1.6rem;
+    font-weight:700;
+    background: var(--surface-2);
+    border:1px solid var(--border);
+    color: var(--text-muted);
+}
+
+/* Ring states:
+   - running (online):  green,  solid ring.
+   - offline:           red,    pulsing ring (grows/shrinks).
+   - waiting:           orange, spinning ring with gaps.
+   - pinged:            yellow, spinning ring with gaps.
+   - redirected:        gray,   spinning ring with gaps (a device that
+                        is NOT WoL-capable but started via web UI/URL). */
+.big-ring.st-online  { background:#2cc05a; }
+.big-ring.st-offline { background:#c23b3b; animation:pulse-ring 1.5s ease-in-out infinite; }
+.big-ring.st-waiting {
+    background:conic-gradient(from 0deg,
+        #f97316 0deg 144deg, transparent 144deg 180deg,
+        #f97316 180deg 324deg, transparent 324deg 360deg);
+    animation:ring-spin 1.6s linear infinite;
+}
+.big-ring.st-pinged {
+    background:conic-gradient(from 0deg,
+        #f5b50a 0deg 144deg, transparent 144deg 180deg,
+        #f5b50a 180deg 324deg, transparent 324deg 360deg);
+    animation:ring-spin 1.6s linear infinite;
+}
+.big-ring.st-redirected {
+    background:conic-gradient(from 0deg,
+        #9aa3ad 0deg 144deg, transparent 144deg 180deg,
+        #9aa3ad 180deg 324deg, transparent 324deg 360deg);
+    animation:ring-spin 1.6s linear infinite;
+}
+
+/* Text color inside the circle per state. */
+.big-core.st-online  { color:#2cc05a; }
+.big-core.st-offline { color:#c23b3b; }
+.big-core.st-waiting { color:#f97316; }
+.big-core.st-pinged  { color:#f5b50a; }
+.big-core.st-redirected { color:#9aa3ad; }
+
+/* Animations for the ring. */
+@keyframes ring-spin {
+    from { transform:rotate(0deg); }
+    to   { transform:rotate(360deg); }
+}
+@keyframes pulse-ring {
+    0%, 100% { transform:scale(1); }
+    50%      { transform:scale(1.08); }
+}
+
+/* Status row: text in default color, next to it a small colored button that
+   shows the state. Spacing below, then the circle. */
+.status-row {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.75rem;
+    margin:0 0 4rem 0;
+}
+.status-line {
+    font-size:2.5rem;
+    font-weight:700;
+    margin:0;
+    color: var(--heading);
+}
+
+/* Center the status page footer. */
+.status-footer {
+    text-align:center;
+    margin-top:2.5rem;
+}
+
+/* Status page header: title centered, logout button left, theme toggle right. */
+.status-header {
+    position:relative;
+    justify-content:center;
+}
+.status-header .status-title {
+    flex:1;
+    margin:0;
+    text-align:center;
+}
+
+/* Logout button: left in the header, gray background, rounded corners,
+   arrow pointing left in front of the text. */
+.status-header .logout-btn {
+    position:absolute;
+    left:0;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+a.logout-btn {
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    padding:.55rem 1.1rem;
+    background:#909090;
+    border:1px solid #7a7a7a;
+    border-radius:8px;
+    color:#111111;
+    text-decoration:none;
+    font-size:.9rem;
+    font-weight:600;
+    line-height:1;
+    transition: background .15s ease, border-color .15s ease;
+}
+a.logout-btn:hover {
+    background:#7d7d7d;
+    border-color:#6b6b6b;
+    color:#111111;
+    text-decoration:none;
+}
+
+/* Import 5: YOUR OWN styles – edit custom.css for your personal changes */
+
+
+/* ===================================================================================== */
+/*  CUSTOM.CSS  –  NETWORK CHECK                                                         */
+/* ===================================================================================== */
+/*  This file contains ONLY the rules that belong to THIS project.                       */
+/*  Shared look (links, header, theme switch, footer, buttons, login overlay, modals)    */
+/*  lives in "my-design-general.css" (loaded BEFORE this file via base.layout.css).      */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*                                                                                       */
+/*  Pages:                                                                               */
+/*    • index.php         – status cards, charts, protocol list + export (page-network)  */
+/*    • scripts/login.php – login overlay (page-login)                                   */
+/*    • settings/index.php – settings tabs (page-settings, styles in settings.css)       */
+/* ===================================================================================== */
+
+/* ===================================================================================== */
+/*  PAGE SUBTITLE + SECURITY HINT                                                        */
+/* ===================================================================================== */
+
+.page-subtitle {
+    color: var(--text-muted);
+    margin: 0 0 .5rem 0;
+}
+
+.nc-security {
+    margin: 0 0 1.25rem 0;
+    font-size: .85rem;
+    color: var(--text-muted);
+}
+
+/* ===================================================================================== */
+/*  STATUS HEADER ACTIONS                                                                */
+/* ===================================================================================== */
+/*  The page title is centered and underlined, the buttons sit together on the right.    */
+
+.status-header .header-actions {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+a.theme-toggle.settings-btn {
+    text-decoration: none;
+}
+
+/* ===================================================================================== */
+/*  ACCENT COLOUR: NETWORK TEAL                                                          */
+/* ===================================================================================== */
+
+.page-network,
+.page-settings,
+.page-redirect {
+    --accent:      #2dd4bf;
+    --accent-soft: #12463f;
+    --accent-text: #04211d;
+}
+html[data-theme='light'] .page-network,
+html[data-theme='light'] .page-settings,
+html[data-theme='light'] .page-redirect {
+    --accent:      #0d9488;
+    --accent-soft: #d1f4ef;
+    --accent-text: #ffffff;
+}
+
+/* ===================================================================================== */
+/*  MONITOR STATUS BAR                                                                   */
+/* ===================================================================================== */
+
+.nc-statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    align-items: center;
+    padding: .6rem .9rem;
+    margin: 0 0 1.25rem 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: .9rem;
+}
+
+.nc-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--text-muted);
+}
+.nc-status.is-ok    { color: #2cc05a; }
+.nc-status.is-error { color: var(--danger); }
+.nc-status.is-warn  { color: #f59e0b; }
+
+.nc-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px rgba(128, 128, 128, .15);
+    flex: 0 0 auto;
+}
+
+/* ===================================================================================== */
+/*  SECTION HEADINGS                                                                     */
+/* ===================================================================================== */
+
+.nc-section { margin: 0 0 2rem 0; }
+
+.nc-heading {
+    font-size: 1.05rem;
+    margin: 0 0 .9rem 0;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.nc-muted { color: var(--text-muted); }
+.nc-hint  { color: var(--text-muted); font-size: .85rem; margin: .2rem 0 .9rem 0; }
+.nc-loading { color: var(--text-muted); }
+
+/* ===================================================================================== */
+/*  STATUS CARDS (one per ping target)                                                   */
+/* ===================================================================================== */
+
+.nc-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: .8rem;
+}
+
+.nc-card {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    padding: .8rem .95rem;
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.nc-card strong { font-size: 1rem; }
+.nc-card .nc-dot { margin-right: .45rem; display: inline-block; }
+.nc-card .nc-card-name { color: var(--text); font-size: .9rem; }
+.nc-card .nc-card-meta { color: var(--text-muted); font-size: .8rem; }
+
+.nc-card.is-ok    { border-left-color: #2cc05a; }
+.nc-card.is-ok strong, .nc-card.is-ok .nc-dot { color: #2cc05a; }
+
+.nc-card.is-bad   { border-left-color: #f59e0b; }
+.nc-card.is-bad strong, .nc-card.is-bad .nc-dot { color: #f59e0b; }
+
+.nc-card.is-out   { border-left-color: var(--danger); }
+.nc-card.is-out strong, .nc-card.is-out .nc-dot { color: var(--danger); }
+
+.nc-card.is-pause { border-left-color: #7c3aed; }
+.nc-card.is-pause strong, .nc-card.is-pause .nc-dot { color: #7c3aed; }
+
+.nc-card.is-muted { border-left-color: var(--border); }
+.nc-card.is-muted strong { color: var(--text-muted); }
+.nc-card.is-muted .nc-dot { color: var(--text-muted); }
+
+/* ===================================================================================== */
+/*  SPEEDTEST INSTALL HELP                                                               */
+/* ===================================================================================== */
+
+.nc-sthelp {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: .7rem .95rem;
+    margin: 0 0 1.25rem 0;
+}
+.nc-sthelp summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.nc-sthelp ol { margin: .7rem 0 0 1.2rem; padding: 0; color: var(--text); }
+.nc-sthelp li { margin-bottom: .55rem; font-size: .9rem; }
+.nc-sthelp pre {
+    margin: .35rem 0 0;
+    padding: .5rem .7rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: .8rem;
+    overflow-x: auto;
+    color: var(--text);
+}
+
+/* ===================================================================================== */
+/*  CHARTS                                                                               */
+/* ===================================================================================== */
+
+.nc-chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.nc-ctl { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+.nc-ctl select {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .35rem .5rem;
+    font-family: inherit;
+    font-size: .9rem;
+}
+
+.nc-chart-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: .8rem .95rem 1rem;
+    margin: 0 0 1rem 0;
+}
+.nc-chart-box h3 {
+    margin: 0 0 .6rem 0;
+    font-size: .9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.nc-chart { position: relative; }
+.nc-chart svg { display: block; width: 100%; height: auto; }
+.nc-chart text { font-family: inherit; }
+.nc-chart-unit {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: .72rem;
+    color: var(--text-muted);
+}
+
+/* ===================================================================================== */
+/*  PROTOCOL LIST + EXPORT                                                               */
+/* ===================================================================================== */
+
+.nc-logs {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    margin-bottom: 1rem;
+}
+
+.nc-log-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .8rem;
+    padding: .5rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    cursor: pointer;
+}
+.nc-log-row:hover { border-color: var(--accent); }
+
+.nc-log-row input[type="checkbox"] { accent-color: var(--accent); }
+
+.nc-log-kind {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: .05rem .4rem;
+    flex: 0 0 auto;
+}
+.nc-log-date { font-weight: 600; flex: 0 0 auto; }
+.nc-log-name { color: var(--text-muted); flex: 1 1 160px; overflow-wrap: anywhere; }
+.nc-log-meta { color: var(--text-muted); font-size: .8rem; flex: 0 0 auto; }
+
+/* Buttons (also used in the settings page for pause/speedtest rows). */
+.nc-btn {
+    cursor: pointer;
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    padding: .45rem .9rem;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-3);
+    color: var(--text);
+    transition: border-color .15s ease, background .15s ease;
+    flex: 0 0 auto;
+}
+.nc-btn:hover, .nc-btn:focus-visible { border-color: var(--accent); }
+
+.nc-export-row { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.25rem 0; }
+.nc-export-row .nc-btn { border-color: var(--accent); color: var(--accent); }
+.nc-export-row .nc-btn:hover { background: var(--accent); color: var(--accent-text); }
+
+/* ===================================================================================== */
+/*  PROTOCOL VIEWER                                                                      */
+/* ===================================================================================== */
+
+.nc-viewer {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: .8rem .95rem;
+}
+
+.nc-viewer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    margin-bottom: .6rem;
+}
+.nc-viewer-head strong { color: var(--text); }
+.nc-viewer-head .nc-btn { margin-left: auto; }
+
+.nc-viewer-content {
+    margin: 0;
+    padding: .7rem .85rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: var(--text);
+    max-height: 340px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ===================================================================================== */
+/*  SETTINGS: pause windows + speedtest rows                                             */
+/* ===================================================================================== */
+
+.nc-pauses {
+    margin-top: .9rem;
+    padding-top: .8rem;
+    border-top: 1px dashed var(--border);
+}
+
+.nc-pause-row, .nc-st-row {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: .6rem .7rem;
+    margin: .4rem 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+}
+
+.nc-pause-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem .7rem;
+}
+
+.day-check {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .85rem;
+    color: var(--text);
+    cursor: pointer;
+}
+.day-check input { accent-color: var(--accent); }
+
+.nc-pause-times {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    font-size: .85rem;
+}
+.nc-pause-times label {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--text-muted);
+}
+.nc-pause-times input[type="time"] {
+    background: var(--surface-3);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .3rem .45rem;
+    font-family: inherit;
+}
+
+/* ===================================================================================== */
+/*  RESPONSIVE                                                                           */
+/* ===================================================================================== */
+
+@media (max-width: 480px) {
+    .nc-chart-controls { flex-direction: column; align-items: stretch; }
+    .nc-ctl { flex-direction: column; align-items: flex-start; gap: .25rem; }
+    .nc-log-name { flex-basis: 100%; }
+    .nc-viewer-head .nc-btn { margin-left: 0; }
+    .nc-statusbar { gap: .4rem .9rem; }
+}
+
+
+/* Import 6: Responsive rules – must stay AFTER custom.css so it can override it */
+
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  SCREEN.RESPONSIVE.CSS                                                                */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file makes the website work well on ALL screen sizes:                           */
+/*  desktop computers, tablets and phones.                                               */
+/*                                                                                       */
+/*  HOW IT WORKS:                                                                        */
+/*  CSS "media queries" (the @media lines below) let you write rules that only activate  */
+/*  when the screen is narrower (or wider) than a certain width. For example:            */
+/*    "max-width: 480px" means "on screens that are at most 480 pixels wide (phones)".  */
+/*    "max-width: 740px" means "on screens up to 740px wide (tablets, small windows)".  */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*  ===================================================================================== */
+
+
+/* ------------------------------------------------------------------ */
+/*  TABLET + SMALL WINDOWS  (screens up to 740 or 768px wide)        */
+/* ------------------------------------------------------------------ */
+/*  On smaller screens large images would overflow (stick out of the  */
+/*  page). The rule below makes sure every image always fits inside   */
+/*  its parent container by shrinking it down automatically.          */
+/* ------------------------------------------------------------------ */
+@media (max-width: 740px), (max-width: 768px) {
+
+	/* Every image (and <figure> element) will never be wider than its */
+	/* parent, no matter what device is used.                          */
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+
+}
+
+
+/* ------------------------------------------------------------------ */
+/*  MOBILE PHONES  (screens up to 480px wide)                        */
+/* ------------------------------------------------------------------ */
+/*  On a phone screen the three columns would be far too tiny to read. */
+/*  Instead, all three columns are stacked on top of each other so     */
+/*  the content fills the whole screen width.                         */
+/* ------------------------------------------------------------------ */
+@media (max-width: 480px) {
+
+	/* All columns in the page layout are set to "block" (one below     */
+	/* the other), no floating, full width. This only affects the main   */
+	/* page content, not separate element rows outside the layout.       */
+	.ym-column,
+	.ym-column .ym-col1,
+	.ym-column .ym-col2,
+	.ym-column .ym-col3 {
+		display: block !important;
+		float: none !important;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		width: 100% !important;
+	}
+
+	/* The content panel uses a bit less padding on small screens so the */
+	/* available width is used as well as possible.                      */
+	.ym-cbox { padding:1.25rem 1rem 2rem 1rem !important; }
+
+	/* On very small screens the header stacks: title on top, button    */
+	/* underneath.                                                       */
+	.page-header { flex-direction:column; align-items:flex-start; }
+
+	/* Device cards stack their name and button into one column.        */
+	.device-card { flex-direction:column; align-items:flex-start; }
+	.device-card input[type="submit"] { width:100%; }
+
+	/* The actions group (button + status) also stacks: the BUTTON on
+	   top, the status box underneath. The row gets a bit taller.        */
+	.device-actions {
+		flex-direction:column;
+		align-items:stretch;
+		width:100%;
+		gap:.5rem;
+	}
+	.device-actions .device-status { order:2; width:100%; justify-content:center; }
+	.device-actions form { order:1; }
+
+}
+
+
+/* ------------------------------------------------------------------ */
+/*  VERY SMALL PHONES  (screens up to 240px wide)                    */
+/* ------------------------------------------------------------------ */
+/*  If the screen is even smaller than a normal phone, the text is     */
+/*  reduced slightly so that the layout still fits.                    */
+/* ------------------------------------------------------------------ */
+@media (max-width: 240px) {
+
+	body {
+		font-size: smaller;
+	}
+
+}
+
+
+/* ====================================================================================== */
+/*  ADD YOUR OWN RESPONSIVE RULES:                                                       */
+/*  You can add new media queries below. For example:                                    */
+/*                                                                                       */
+/*  @media (max-width: 1024px) {                                                         */
+/*      .my-box { width: 100%; }                                                         */
+/*  }                                                                                    */
+/*                                                                                       */
+/*  Rules inside a @media block only activate when the screen is at the right size.      */
+/* ====================================================================================== */
+
+/* ====================================================================================== */
+/*  ADD YOUR OWN STYLESHEET:                                                             */
+/*  To add a new stylesheet of your own, add one new line here:                         */
+/*    @import url(my-styles.css);                                                        */
+/*  Make sure your new file lives in the same folder (systemdata/css/) and is            */
+/*  imported with the "all" media type if you want it on screen, e.g.:                    */
+/*    @import url(my-styles.css) all;                                                     */
+/* ====================================================================================== */
+
+/* Import 7+: PROJECT TAIL – extra stylesheets of THIS project.
+   The settings page (App/settings/index.php) has its own stylesheet.
+   Only import files that really exist – a missing file causes a 404 request. */
+
+
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  SETTINGS.CSS                                                                         */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  All styles of the settings page (settings/index.php) – the framed settings row,     */
+/*  the save bar and the "?"-help of the translation tab.                               */
+/*                                                                                       */
+/*  It is loaded through "base.layout.css" (see the @import inside that file).           */
+/*  ===================================================================================== */
+
+/* ----- Header: back button group (top-left) ----- */
+/* The back and logout buttons sit at the top-left of the settings header. */
+/* Both reuse the "logout-btn" look of the WoL with-PW variant.            */
+.status-header .header-left {
+	position:absolute;
+	left:0;
+	top:50%;
+	transform:translateY(-50%);
+	display:flex;
+	align-items:center;
+	gap:.5rem;
+	z-index:2;
+}
+.header-left .logout-btn {
+	position:static;
+	transform:none;
+}
+
+/* ----- Status / hint banners ----- */
+.notice {
+	padding:.6rem .9rem; border-radius:8px; margin-bottom:1rem;
+	border:1px solid var(--border); color:var(--text-muted); font-size:.95rem;
+}
+.notice.error { border-color:var(--danger); color:var(--danger); }
+.notice.ok    { border-color:#2cc05a; color:#2cc05a; }
+
+/* ----- The framed settings row ----- */
+.sett-list { display:flex; flex-direction:column; gap:.5rem; }
+
+.sett-row {
+	border:1px solid var(--border); border-radius:10px; overflow:hidden;
+	background:var(--bg);
+}
+.sett-row-body {
+	padding:.9rem;
+	display:grid; gap:.7rem;
+}
+
+/* ----- Form fields inside the row ----- */
+.field { display:flex; flex-direction:column; gap:.25rem; }
+.field label { font-size:.82rem; color:var(--text-muted); }
+.field-gap { margin-bottom:.6rem; }
+
+/* Save button */
+.save-bar { margin-top:1rem; text-align:right; }
+.save-bar input[type="submit"] {
+	padding:.6rem 1.4rem; border:1px solid var(--accent); border-radius:8px;
+	background:var(--accent); color:#fff; cursor:pointer; font-size:1rem;
+}
+
+/* ----- Translation engine tab ----- */
+/* Heading row of the translation section ("?" help button on the right). */
+.sett-subtitle-row { display:flex; align-items:center; gap:.5rem; }
+.sett-subtitle { font-size:1.05rem; font-weight:600; color:var(--text); }
+.tr-note { margin-top:.4rem; }
+
+.tr-field { display:flex; flex-direction:column; gap:.25rem; margin-bottom:1rem; }
+.tr-field label { font-size:.82rem; color:var(--text-muted); }
+.tr-field input[type="text"] {
+	padding:.5rem .6rem; border:1px solid var(--border); border-radius:6px;
+	background:var(--bg); color:var(--text);
+}
+.tr-field input:focus { outline:none; border-color:var(--accent); }
+
+/* ----- Service status bar (above the LibreTranslate URL field) ----- */
+/* Shows which translation service is in use, or an error when none is
+   reachable (the page then falls back to English). */
+.tr-status {
+	padding:.5rem .8rem; border-radius:8px; margin-bottom:1rem;
+	border:1px solid var(--border); color:var(--text-muted); font-size:.95rem;
+}
+.tr-status.is-ok    { border-color:#2cc05a; color:#2cc05a; }
+.tr-status.is-error { border-color:var(--danger); color:var(--danger); }
+.tr-status.is-none  { border-color:var(--border); color:var(--text-muted); }
+.tr-radio {
+	display:flex; flex-direction:column; gap:.15rem; padding:.55rem .2rem;
+	border:1px solid var(--border); border-radius:8px; padding-left:.7rem;
+	margin-bottom:.6rem;
+}
+.tr-radio input[type="radio"] { width:16px; height:16px; margin-right:.4rem; }
+.tr-radio .tr-desc { font-size:.85rem; color:var(--text-muted); margin-left:1.5rem; }
+.tr-url-wrap { transition:opacity .15s ease; }
+.tr-url-wrap[hidden] { display:none !important; }
+
+/* The white round "?" help button with an explanation on hover. */
+.tr-help {
+	position:relative; display:inline-flex; align-items:center; justify-content:center;
+	width:22px; height:22px; margin-left:.45rem; vertical-align:middle;
+	background:#fff; color:#222; border-radius:50%; font-size:14px; font-weight:700;
+	cursor:help; user-select:none;
+}
+.tr-help .tr-tip {
+	display:none; position:fixed; z-index:9999; left:-9999px; top:-9999px;
+	width:560px; max-width:92vw; padding:.8rem .9rem;
+	background:var(--bg); color:var(--text);
+	border:1px solid var(--border); border-radius:10px;
+	box-shadow:0 6px 24px rgba(0,0,0,.25);
+	font-size:.85rem; line-height:1.45; font-weight:400; text-align:left;
+}
+.tr-help:hover .tr-tip, .tr-help:focus .tr-tip { display:block; }
+.tr-help a { color:var(--accent); }
+.tr-tip table { width:100%; border-collapse:collapse; margin-top:.3rem; }
+.tr-tip th, .tr-tip td {
+	border:1px solid var(--border); padding:.25rem .4rem; text-align:left;
+	vertical-align:top; font-size:.72rem;
+}
+.tr-tip th { background:rgba(127,127,127,.12); }
+.tr-tip .tip-name { background:rgba(127,127,127,.18); font-weight:700; }
+
+/* ----- Tabs (Users / Server / Translation engine) ----- */
+.sett-tabs {
+	display:flex; gap:.5rem; margin-bottom:1.25rem; flex-wrap:wrap;
+}
+.sett-tab {
+	padding:.5rem 1.1rem; border:1px solid var(--border); border-radius:8px;
+	color:var(--text); background:transparent; cursor:pointer; font-size:1rem;
+	font-family:inherit;
+}
+.sett-tab:hover { border-color:var(--accent); }
+.sett-tab.is-active {
+	background:var(--accent); border-color:var(--accent); color:#fff;
+}
+.sett-panel { display:none; }
+.sett-panel.is-active { display:block; }
+
+/* ----- Row head (user rows) ----- */
+.sett-row-head {
+	display:flex; align-items:center; gap:.6rem; padding:.55rem .8rem;
+}
+.sett-row-head .row-title { flex:1; font-weight:600; color:var(--text); }
+.row-actions { display:flex; gap:.4rem; }
+
+/* ----- Small icon buttons (trash) ----- */
+.icon-btn {
+	display:inline-flex; align-items:center; justify-content:center;
+	width:30px; height:30px; border:1px solid var(--border); border-radius:6px;
+	background:transparent; color:var(--text-muted); cursor:pointer;
+	font-size:1.05rem; line-height:1;
+}
+.icon-btn:hover { border-color:var(--accent); color:var(--text); }
+.icon-btn.danger:hover {
+	border-color:var(--danger); color:var(--danger);
+	background:rgba(211,64,64,.12);
+}
+.icon-btn[disabled] { opacity:.35; cursor:not-allowed; }
+.icon-btn .icon-delete {
+	width:17px; height:17px; display:block; filter:invert(1);
+}
+html[data-theme='light'] .icon-btn .icon-delete { filter:none; }
+
+/* ----- Form fields inside the rows ----- */
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="number"] {
+	padding:.5rem .6rem; border:1px solid var(--border); border-radius:6px;
+	background:var(--bg); color:var(--text); font-family:inherit;
+}
+.field input:focus { outline:none; border-color:var(--accent); }
+.field-check { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+.field-check label { font-size:.95rem; color:var(--text); }
+.field-check input[type="checkbox"] { width:16px; height:16px; }
+.field-grid { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+@media (max-width:560px){ .field-grid{ grid-template-columns:1fr; } }
+
+/* The "+" blank row */
+.add-row {
+	display:flex; align-items:center; justify-content:center;
+	width:100%; margin-top:.5rem;
+	min-height:48px; border:1px dashed var(--border); border-radius:10px;
+	color:var(--text-muted); font-size:1.6rem; font-weight:700; cursor:pointer;
+	background:transparent; font-family:inherit;
+}
+.add-row:hover { border-color:var(--accent); color:var(--accent); }
+
+/* Hint below the users list. */
+.sett-hint {
+	margin:.5rem 0 0 0; color:var(--text-muted); font-size:.85rem;
+}
+
+
+/* ===== NEU (custom.css v3): Push-Banner, 24h-Warnungen, Statistik-Overlay ===== */
+.nc-push { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem .9rem; margin-bottom:1rem; border:1px solid #2cc05a; border-radius:8px; color:#2cc05a; background:rgba(44,192,90,.08); }
+.nc-push-close { border:1px solid currentColor; background:transparent; color:inherit; border-radius:6px; width:28px; height:28px; cursor:pointer; font-size:1rem; line-height:1; flex:none; }
+.notice.nc-warn-dead { border-left:6px solid #c23b3b; }
+.notice.nc-warn-weak { border-left:6px solid #f5b50a; color:#f5b50a; }
+.nc-chart-top { display:flex; justify-content:flex-end; margin-bottom:.5rem; }
+.nc-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:90; display:flex; align-items:flex-start; justify-content:center; padding:2rem 1rem; overflow-y:auto; }
+.nc-overlay[hidden] { display:none; }
+.nc-overlay-box { background:var(--bg); border:1px solid var(--border); border-radius:12px; width:min(900px,100%); max-height:calc(100vh - 4rem); display:flex; flex-direction:column; }
+.nc-overlay-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.9rem 1.1rem; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg); border-radius:12px 12px 0 0; }
+.nc-overlay-body { padding:1rem 1.1rem 1.5rem; overflow-y:auto; }
+.nc-overlay-target { margin-bottom:1.4rem; }
+.nc-overlay-target h4 { margin:0 0 .6rem 0; color:var(--heading); font-size:1rem; }
+
+</style>
+</head>
+
+<body class="no-js tmpl-index html-default layout-1col_3 lang-en page-network">
+
+  <div class="preview-note">
+    Original by @marcempunkt &middot; Made with Open Code (AI) for the world<br />
+    Static UI preview of the Network Check web app (no PHP, no live data) -
+    all states of the project stacked in one scroll page. Names, numbers
+    and chart curves are examples. The design toggle works.
+  </div>
+
+  <div class="corner-watermark">Made with Open Code (AI) for the world</div>
+
+  <!-- ============================================================
+       UI 1: LOGIN
+       ============================================================ -->
+  <div class="preview-section">
+    <p class="preview-label">UI 1 &middot; Login</p>
+    <div style="display:flex;justify-content:center;padding:2rem 1rem;border-radius:12px;background:radial-gradient(circle at 50% 0%, var(--bg-glow), var(--bg) 70%);">
+      <div class="login-box">
+        <h2 class="login-title">Network Check</h2>
+        <p class="login-subtitle">Sign in to watch your network.</p>
+        <form onsubmit="return false;">
+          <label class="login-label" for="pv-user">Username</label>
+          <input class="login-input" type="text" id="pv-user" autocomplete="username" />
+          <label class="login-label" for="pv-pass">Password</label>
+          <input class="login-input" type="password" id="pv-pass" autocomplete="current-password" />
+          <input type="submit" value="Sign in" />
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       UI 2: MAIN PAGE - status cards + monitor bar
+       ============================================================ -->
+  <div class="preview-section">
+    <p class="preview-label">UI 2 &middot; Main page - current status</p>
+
+    <header class="page-header status-header">
+      <div class="header-left">
+        <a href="#" class="logout-btn" onclick="return false;">&larr; Logout</a>
+      </div>
+      <h1 class="page-title status-title">Network Check</h1>
+      <div class="header-actions">
+        <a href="#" class="theme-toggle settings-btn" onclick="return false;">
+          <img class="theme-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MS42MDkiIGhlaWdodD0iNjEuNjA5IiB2aWV3Qm94PSIwIDAgNjEuNjA5IDYxLjYwOSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDkxLjc4NDcxLDE2OS4zMDU3NSkiPjxnIGlkPSJwYXRoMjlfOF8iPjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0tNDMwLjE3NS0xMzguNWMwLTEuNDM1LTAuMS0yLjg0Mi0wLjI4OC00LjIyMWwtNS4yOTItMS43NjljLTAuNjQ1LTIuNzI5LTEuNzE4LTUuMjk1LTMuMTUtNy42MTVsMi40ODYtNC45ODljLTEuNzA2LTIuMjUxLTMuNzE3LTQuMjYtNS45NjgtNS45NjhsLTQuOTg5LDIuNDg4Yy0yLjMyMS0xLjQzMi00Ljg4NS0yLjUwOC03LjYxNS0zLjE1MmwtMS43NjctNS4yODljLTEuMzg0LTAuMTg5LTIuNzkxLTAuMjkxLTQuMjIxLTAuMjkxYy0xLjQzNSwwLTIuODQsMC4xMDItNC4yMjEsMC4yOTFsLTEuNzY5LDUuMjg5Yy0yLjczMSwwLjY0NS01LjI5NywxLjcyMS03LjYxOCwzLjE1MmwtNC45ODYtMi40ODhjLTIuMjUxLDEuNzA4LTQuMjYzLDMuNzE3LTUuOTY4LDUuOTY4bDIuNDg1LDQuOTg5Yy0xLjQzMiwyLjMyLTIuNTA1LDQuODg3LTMuMTUyLDcuNjE1bC01LjI4NiwxLjc2OWMtMC4xOTIsMS4zNzktMC4yOTEsMi43ODYtMC4yOTEsNC4yMjFjMCwxLjQzMywwLjA5OSwyLjg0LDAuMjkxLDQuMjE5bDUuMjg2LDEuNzcxYzAuNjQ3LDIuNzI5LDEuNzIxLDUuMjk1LDMuMTUyLDcuNjE2bC0yLjQ4NSw0Ljk4NmMxLjcwNSwyLjI1MSwzLjcxNyw0LjI2Myw1Ljk2OCw1Ljk3bDQuOTg2LTIuNDg4YzIuMzIxLDEuNDM1LDQuODg3LDIuNTA4LDcuNjE4LDMuMTUybDEuNzY2LDUuMjg5YzEuMzg0LDAuMTg5LDIuNzg5LDAuMjg5LDQuMjIyLDAuMjg5YzEuNDMyLDAsMi44MzktMC4xLDQuMjIxLTAuMjg5bDEuNzY5LTUuMjg5YzIuNzMtMC42NDUsNS4yOTQtMS43MTgsNy42MTUtMy4xNTJsNC45ODYsMi40ODhjMi4yNTQtMS43MDcsNC4yNjUtMy43MTksNS45NzEtNS45N2wtMi40ODgtNC45ODZjMS40MzUtMi4zMjEsMi41MDgtNC44ODgsMy4xNTItNy42MTZsNS4yODktMS43NzFDLTQzMC4yNzUtMTM1LjY2LTQzMC4xNzUtMTM3LjA2Ny00MzAuMTc1LTEzOC41eiBNLTQzOS45MjgtMTM4LjVjMCwxMS42MjgtOS40MjUsMjEuMDU0LTIxLjA1MywyMS4wNTRzLTIxLjA1NC05LjQyNi0yMS4wNTQtMjEuMDU0czkuNDI2LTIxLjA1NiwyMS4wNTQtMjEuMDU2Uy00MzkuOTI4LTE1MC4xMjgtNDM5LjkyOC0xMzguNXoiLz48L2c+PC9nPjwvc3ZnPg==" alt="" />
+        </a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color scheme">
+          <img class="theme-icon theme-moon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTQuNzY4IDMuOTZ2LjAwMWwtLjAwMi0uMDA1YTkuMDggOS4wOCAwIDAgMC0uMjE4LS43NzljLS4xMy0uMzk0LjIxLS44LjYwMi0uNjcuMjkuMDk2LjU3NS4yMDUuODU1LjMyOGwuMDEuMDA1QTEwLjAwMiAxMC4wMDIgMCAwIDEgMTIgMjJhMTAuMDAyIDEwLjAwMiAwIDAgMS05LjE2Mi01Ljk4NWwtLjAwNC0uMDFhOS43MjIgOS43MjIgMCAwIDEtLjMyOS0uODU1Yy0uMTMtLjM5Mi4yNzctLjczMi42Ny0uNjAyLjI1Ny4wODQuNTE3LjE1Ny43OC4yMThsLjAwNC4wMDJBOSA5IDAgMCAwIDE0Ljk5OSA2YTkuMDkgOS4wOSAwIDAgMC0uMjMxLTIuMDRaTTE2LjUgNmMwIDUuNzk5LTQuNzAxIDEwLjUtMTAuNSAxMC41LS40MjYgMC0uODQ3LS4wMjYtMS4yNi0uMDc1QTguNSA4LjUgMCAxIDAgMTYuNDI1IDQuNzRjLjA1LjQxMy4wNzUuODMzLjA3NSAxLjI1OVoiLz48L3N2Zz4=" alt="" />
+          <img class="theme-icon theme-sun"  src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgMTlhNyA3IDAgMSAxIDAtMTQgNyA3IDAgMCAxIDAgMTRabTAtMS41YTUuNSA1LjUgMCAxIDAgMC0xMSA1LjUgNS41IDAgMSAwIDAgMTFabS01LjY1Ny4xNTdhLjc1Ljc1IDAgMCAxIDAgMS4wNmwtMS43NjggMS43NjhhLjc0OS43NDkgMCAwIDEtMS4yNzUtLjMyNi43NDkuNzQ5IDAgMCAxIC4yMTUtLjczNGwxLjc2Ny0xLjc2OGEuNzUuNzUgMCAwIDEgMS4wNjEgMFpNMy41MTUgMy41MTVhLjc1Ljc1IDAgMCAxIDEuMDYgMGwxLjc2OCAxLjc2OGEuNzQ5Ljc0OSAwIDAgMS0uMzI2IDEuMjc1Ljc0OS43NDkgMCAwIDEtLjczNC0uMjE1TDMuNTE1IDQuNTc1YS43NS43NSAwIDAgMSAwLTEuMDZaTTEyIDBhLjc1Ljc1IDAgMCAxIC43NS43NXYyLjVhLjc1Ljc1IDAgMCAxLTEuNSAwVi43NUEuNzUuNzUgMCAwIDEgMTIgMFpNNCAxMmEuNzUuNzUgMCAwIDEtLjc1Ljc1SC43NWEuNzUuNzUgMCAwIDEgMC0xLjVoMi41QS43NS43NSAwIDAgMSA0IDEyWm04IDhhLjc1Ljc1IDAgMCAxIC43NS43NXYyLjVhLjc1Ljc1IDAgMCAxLTEuNSAwdi0yLjVBLjc1Ljc1IDAgMCAxIDEyIDIwWm0xMi04YS43NS43NSAwIDAgMS0uNzUuNzVoLTIuNWEuNzUuNzUgMCAwIDEgMC0xLjVoMi41QS43NS43NSAwIDAgMSAyNCAxMlptLTYuMzQzIDUuNjU3YS43NS43NSAwIDAgMSAxLjA2IDBsMS43NjggMS43NjhhLjc1MS43NTEgMCAwIDEtLjAxOCAxLjA0Mi43NTEuNzUxIDAgMCAxLTEuMDQyLjAxOGwtMS43NjgtMS43NjdhLjc1Ljc1IDAgMCAxIDAtMS4wNjFabTIuODI4LTE0LjE0MmEuNzUuNzUgMCAwIDEgMCAxLjA2bC0xLjc2OCAxLjc2OGEuNzUxLjc1MSAwIDAgMS0xLjA0Mi0uMDE4Ljc1MS43NTEgMCAwIDEtLjAxOC0xLjA0MmwxLjc2Ny0xLjc2OGEuNzUuNzUgMCAwIDEgMS4wNjEgMFoiLz48L3N2Zz4="  alt="" />
+        </button>
+      </div>
+    </header>
+
+    <div class="nc-statusbar">
+      <span class="nc-status is-ok"><span class="nc-dot"></span> Monitor is running</span>
+      <span class="nc-status is-ok"><span class="nc-dot"></span> Speedtest (Ookla CLI): OK</span>
+    </div>
+
+    <div class="nc-cards">
+      <div class="nc-card is-ok">
+        <strong><span class="nc-dot"></span>OK</strong>
+        <span class="nc-card-name">Router &middot; 192.168.0.1</span>
+        <span class="nc-card-meta">Last ping 18:04:12: OK &middot; min 1.2 ms / max 3.8 ms &middot; 0 % loss</span>
+      </div>
+      <div class="nc-card is-bad">
+        <strong><span class="nc-dot"></span>Bad / slow</strong>
+        <span class="nc-card-name">Cloud &middot; https://cloud.example.com</span>
+        <span class="nc-card-meta">Last ping 18:04:15: Bad / slow &middot; min 180.4 ms / max 640.2 ms &middot; 20 % loss</span>
+      </div>
+      <div class="nc-card is-out">
+        <strong><span class="nc-dot"></span>No connection</strong>
+        <span class="nc-card-name">Printer &middot; 192.168.0.77</span>
+        <span class="nc-card-meta">Last ping 18:04:10: No connection &middot; min 0.0 ms / max 0.0 ms &middot; 100 % loss</span>
+      </div>
+      <div class="nc-card is-pause">
+        <strong><span class="nc-dot"></span>Ping pause</strong>
+        <span class="nc-card-name">NAS &middot; 192.168.0.50</span>
+        <span class="nc-card-meta">Sat + Sun, 22:00 - 06:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       UI 3: MAIN PAGE - statistics charts
+       ============================================================ -->
+  <div class="preview-section">
+    <p class="preview-label">UI 3 &middot; Main page - statistics (ping + speedtest)</p>
+
+    <div class="nc-chart-controls">
+      <label class="nc-ctl"><span>Ping results</span>
+        <select><option>Router</option><option>Cloud</option><option>Printer</option><option>NAS</option></select>
+      </label>
+      <label class="nc-ctl"><span>Time frame</span>
+        <select><option>All available protocols</option><option>Last 30 days</option><option>Last 7 days</option><option>Today</option></select>
+      </label>
+    </div>
+
+    <div class="nc-chart-box">
+      <h3>Latency (min / max, average per day)</h3>
+      <div class="nc-chart pv-chart">
+        <svg viewBox="0 0 640 220" role="img">
+          <line x1="44" y1="196" x2="632" y2="196" stroke="var(--border)"/>
+          <line x1="44" y1="145.5" x2="632" y2="145.5" stroke="var(--border)"/>
+          <line x1="44" y1="95" x2="632" y2="95" stroke="var(--border)"/>
+          <line x1="44" y1="44.5" x2="632" y2="44.5" stroke="var(--border)"/>
+          <text x="38" y="200" text-anchor="end" font-size="10" fill="var(--text-muted)">0</text>
+          <text x="38" y="149" text-anchor="end" font-size="10" fill="var(--text-muted)">25</text>
+          <text x="38" y="99" text-anchor="end" font-size="10" fill="var(--text-muted)">50</text>
+          <text x="38" y="49" text-anchor="end" font-size="10" fill="var(--text-muted)">75</text>
+          <text x="44" y="212" text-anchor="start" font-size="10" fill="var(--text-muted)">10-29</text>
+          <text x="338" y="212" text-anchor="middle" font-size="10" fill="var(--text-muted)">11-01</text>
+          <text x="632" y="212" text-anchor="end" font-size="10" fill="var(--text-muted)">11-04</text>
+          <path d="M44 120 L107 128 L170 112 L233 132 L296 118 L359 140 L422 108 L485 122 L548 98 L632 115" fill="none" stroke="#4da3ff" stroke-width="2"/>
+          <path d="M44 95 L107 105 L170 85 L233 112 L296 92 L359 118 L422 78 L485 96 L548 66 L632 88" fill="none" stroke="#f5b50a" stroke-width="2"/>
+          <rect x="44" y="2" width="10" height="4" fill="#4da3ff"/><text x="58" y="8" font-size="10" fill="var(--text)">min</text>
+          <rect x="92" y="2" width="10" height="4" fill="#f5b50a"/><text x="106" y="8" font-size="10" fill="var(--text)">max</text>
+        </svg>
+        <span class="nc-chart-unit">ms</span>
+      </div>
+    </div>
+
+    <div class="nc-chart-box">
+      <h3>Packet loss (average per day)</h3>
+      <div class="nc-chart pv-chart">
+        <svg viewBox="0 0 640 220" role="img">
+          <line x1="44" y1="196" x2="632" y2="196" stroke="var(--border)"/>
+          <line x1="44" y1="95" x2="632" y2="95" stroke="var(--border)"/>
+          <text x="38" y="200" text-anchor="end" font-size="10" fill="var(--text-muted)">0</text>
+          <text x="38" y="99" text-anchor="end" font-size="10" fill="var(--text-muted)">50</text>
+          <text x="38" y="53" text-anchor="end" font-size="10" fill="var(--text-muted)">100</text>
+          <text x="44" y="212" text-anchor="start" font-size="10" fill="var(--text-muted)">10-29</text>
+          <text x="338" y="212" text-anchor="middle" font-size="10" fill="var(--text-muted)">11-01</text>
+          <text x="632" y="212" text-anchor="end" font-size="10" fill="var(--text-muted)">11-04</text>
+          <path d="M44 186 L107 182 L170 188 L233 176 L296 184 L359 170 L422 180 L485 160 L548 178 L632 150" fill="none" stroke="#c23b3b" stroke-width="2"/>
+          <rect x="44" y="2" width="10" height="4" fill="#c23b3b"/><text x="58" y="8" font-size="10" fill="var(--text)">%</text>
+        </svg>
+        <span class="nc-chart-unit">%</span>
+      </div>
+    </div>
+
+    <div class="nc-chart-box">
+      <h3>Download / upload (average per day)</h3>
+      <div class="nc-chart pv-chart">
+        <svg viewBox="0 0 640 220" role="img">
+          <line x1="44" y1="196" x2="632" y2="196" stroke="var(--border)"/>
+          <line x1="44" y1="120.5" x2="632" y2="120.5" stroke="var(--border)"/>
+          <line x1="44" y1="45" x2="632" y2="45" stroke="var(--border)"/>
+          <text x="38" y="200" text-anchor="end" font-size="10" fill="var(--text-muted)">0</text>
+          <text x="38" y="124" text-anchor="end" font-size="10" fill="var(--text-muted)">250</text>
+          <text x="38" y="49" text-anchor="end" font-size="10" fill="var(--text-muted)">500</text>
+          <text x="44" y="212" text-anchor="start" font-size="10" fill="var(--text-muted)">10-29</text>
+          <text x="338" y="212" text-anchor="middle" font-size="10" fill="var(--text-muted)">11-01</text>
+          <text x="632" y="212" text-anchor="end" font-size="10" fill="var(--text-muted)">11-04</text>
+          <path d="M44 70 L107 62 L170 78 L233 58 L296 74 L359 52 L422 66 L485 48 L548 60 L632 44" fill="none" stroke="#2cc05a" stroke-width="2"/>
+          <path d="M44 132 L107 126 L170 138 L233 122 L296 134 L359 118 L422 128 L485 112 L548 124 L632 108" fill="none" stroke="#7c3aed" stroke-width="2"/>
+          <rect x="44" y="2" width="10" height="4" fill="#2cc05a"/><text x="58" y="8" font-size="10" fill="var(--text)">&#8595;</text>
+          <rect x="76" y="2" width="10" height="4" fill="#7c3aed"/><text x="90" y="8" font-size="10" fill="var(--text)">&#8593;</text>
+        </svg>
+        <span class="nc-chart-unit">Mbit/s</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       UI 4: MAIN PAGE - protocols + export + viewer
+       ============================================================ -->
+  <div class="preview-section">
+    <p class="preview-label">UI 4 &middot; Main page - protocols, export, viewer</p>
+
+    <p class="nc-hint">Select one or more protocols. One selected protocol downloads as .txt, several as .zip.</p>
+
+    <div class="nc-logs">
+      <label class="nc-log-row">
+        <input type="checkbox" checked />
+        <span class="nc-log-kind">ping</span>
+        <span class="nc-log-date">2026-11-04</span>
+        <span class="nc-log-name">Router</span>
+        <span class="nc-log-meta">143 lines</span>
+        <button type="button" class="nc-btn nc-log-view">View</button>
+      </label>
+      <label class="nc-log-row">
+        <input type="checkbox" checked />
+        <span class="nc-log-kind">ping</span>
+        <span class="nc-log-date">2026-11-04</span>
+        <span class="nc-log-name">Cloud</span>
+        <span class="nc-log-meta">143 lines</span>
+        <button type="button" class="nc-btn nc-log-view">View</button>
+      </label>
+      <label class="nc-log-row">
+        <input type="checkbox" />
+        <span class="nc-log-kind">speedtest</span>
+        <span class="nc-log-date">2026-11-04</span>
+        <span class="nc-log-name">Speedtest (Ookla CLI)</span>
+        <span class="nc-log-meta">2 lines</span>
+        <button type="button" class="nc-btn nc-log-view">View</button>
+      </label>
+      <label class="nc-log-row">
+        <input type="checkbox" />
+        <span class="nc-log-kind">ping</span>
+        <span class="nc-log-date">2026-11-03</span>
+        <span class="nc-log-name">Router</span>
+        <span class="nc-log-meta">288 lines</span>
+        <button type="button" class="nc-btn nc-log-view">View</button>
+      </label>
+    </div>
+
+    <div class="nc-export-row">
+      <button type="button" class="nc-btn">Export full protocols</button>
+      <button type="button" class="nc-btn">Export error protocols (bad or dead)</button>
+      <button type="button" class="nc-btn">Export outage protocols (100% loss only)</button>
+    </div>
+
+    <div class="nc-viewer">
+      <div class="nc-viewer-head">
+        <strong>Protocol: ping/router/2026-11-04</strong>
+        <span class="nc-muted">Entries: 140 ok &middot; 2 bad &middot; 1 outage &middot; 1 pause lines</span>
+        <button type="button" class="nc-btn">&times; Close</button>
+      </div>
+      <pre class="nc-viewer-content">2026-11-04 08:15:02 |     Latency: Minimum = 1.1 ms, Maximum = 2.4 ms | Packet loss: [0% loss] lost = 0, sent = 5, received = 5 | Ping target = 192.168.0.1, Router
+2026-11-04 08:17:02 |     Latency: Minimum = 1.3 ms, Maximum = 3.1 ms | Packet loss: [0% loss] lost = 0, sent = 5, received = 5 | Ping target = 192.168.0.1, Router
+2026-11-04 08:19:02 | -   Latency: Minimum = 210.5 ms, Maximum = 640.0 ms | Packet loss: [20% loss] lost = 1, sent = 5, received = 4 | Ping target = 192.168.0.1, Router
+&lt;--- Ping pause ---&gt;
+2026-11-04 08:25:02 | !   Latency: Minimum = 99.99 ms, Maximum = 99.99 ms | Packet loss: [100% loss] lost = 5, sent = 5, received = 0 | Ping target = 192.168.0.1, Router</pre>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       UI 5: SETTINGS - targets tab (with pause windows)
+       ============================================================ -->
+  <div class="preview-section">
+    <p class="preview-label">UI 5 &middot; Settings - ping targets + pause windows</p>
+
+    <nav class="sett-tabs">
+      <button type="button" class="sett-tab is-active">Ping targets</button>
+      <button type="button" class="sett-tab">Speedtest</button>
+      <button type="button" class="sett-tab">Server</button>
+      <button type="button" class="sett-tab">E-Mail</button>
+      <button type="button" class="sett-tab">Users</button>
+      <button type="button" class="sett-tab">Translation engine</button>
+    </nav>
+
+    <section class="sett-panel is-active">
+      <div class="sett-list">
+        <div class="sett-row">
+          <div class="sett-row-head">
+            <span class="row-title">Router</span>
+            <div class="row-actions">
+              <button type="button" class="icon-btn danger"><img class="icon-delete" src="data:image/svg+xml;base64,PCEtLSBNYWRlIHdpdGggT3BlbiBDb2RlIChBSSkgZm9yIHRoZSB3b3JsZCAtLT4KPCEtLSBUcmFzaCBpY29uOiAiVHJhc2ggY2FuIGljb24iIGJ5IE9wZW5DbGlwYXJ0IChmcmVlc3ZnLm9yZy90cmFzaC1jYW4taWNvbiksCiAgICAgcHVibGljIGRvbWFpbiAvIENDMCDigJMgZnJlZSB0byB1c2UsIG5vIGNvcHlyaWdodCwgbm8gcGF5bWVudCBuZWVkZWQuCiAgICAgQmxhY2sgcGljdG9ncmFwaDsgdGhlIHNldHRpbmdzIHBhZ2UgaW52ZXJ0cyBpdCBvbiB0aGUgZGFyayB0aGVtZS4gLS0+CjxzdmcgaGVpZ2h0PSIxMDAwIiB3aWR0aD0iODc1IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0wIDI4MS4yOTZsMCAtNjguMzU1cTEuOTUzIC0zNy4xMDcgMjkuMjk1IC02Mi40OTZ0NjQuNDQ5IC0yNS4zODlsOTMuNzQ0IDBsMCAtMzEuMjQ4cTAgLTM5LjA2IDI3LjM0MiAtNjYuNDAydDY2LjQwMiAtMjcuMzQybDMxMi40OCAwcTM5LjA2IDAgNjYuNDAyIDI3LjM0MnQyNy4zNDIgNjYuNDAybDAgMzEuMjQ4bDkzLjc0NCAwcTM3LjEwNyAwIDY0LjQ0OSAyNS4zODl0MjkuMjk1IDYyLjQ5NmwwIDY4LjM1NXEwIDI1LjM4OSAtMTguNTUzIDQzLjk0M3QtNDMuOTQzIDE4LjU1M2wwIDUzMS4yMTZxMCA1Mi43MzEgLTM2LjEzIDg4Ljg2MnQtODguODYyIDM2LjEzbC00OTkuOTY4IDBxLTUyLjczMSAwIC04OC44NjIgLTM2LjEzdC0zNi4xMyAtODguODYybDAgLTUzMS4yMTZxLTI1LjM4OSAwIC00My45NDMgLTE4LjU1M3QtMTguNTUzIC00My45NDN6bTYyLjQ5NiAwbDc0OS45NTIgMGwwIC02Mi40OTZxMCAtMTMuNjcxIC04Ljc4OSAtMjIuNDZ0LTIyLjQ2IC04Ljc4OWwtNjg3LjQ1NiAwcS0xMy42NzEgMCAtMjIuNDYgOC43ODl0LTguNzg5IDIyLjQ2bDAgNjIuNDk2em02Mi40OTYgNTkzLjcxMnEwIDI1LjM4OSAxOC41NTMgNDMuOTQzdDQzLjk0MyAxOC41NTNsNDk5Ljk2OCAwcTI1LjM4OSAwIDQzLjk0MyAtMTguNTUzdDE4LjU1MyAtNDMuOTQzbDAgLTUzMS4yMTZsLTYyNC45NiAwbDAgNTMxLjIxNnptNjIuNDk2IC0zMS4yNDhsMCAtNDA2LjIyNHEwIC0xMy42NzEgOC43ODkgLTIyLjQ2dDIyLjQ2IC04Ljc4OWw2Mi40OTYgMHExMy42NzEgMCAyMi40NiA4Ljc4OXQ4Ljc4OSAyMi40NmwwIDQwNi4yMjRxMCAxMy42NzEgLTguNzg5IDIyLjQ2dC0yMi40NiA4Ljc4OWwtNjIuNDk2IDBxLTEzLjY3MSAwIC0yMi40NiAtOC43ODl0LTguNzg5IC0yMi40NnptMzEuMjQ4IDBsNjIuNDk2IDBsMCAtNDA2LjIyNGwtNjIuNDk2IDBsMCA0MDYuMjI0em0zMS4yNDggLTcxOC43MDRsMzc0Ljk3NiAwbDAgLTMxLjI0OHEwIC0xMy42NzEgLTguNzg5IC0yMi40NnQtMjIuNDYgLTguNzg5bC0zMTIuNDggMHEtMTMuNjcxIDAgLTIyLjQ2IDguNzg5dC04Ljc4OSAyMi40NmwwIDMxLjI0OHptMTI0Ljk5MiA3MTguNzA0bDAgLTQwNi4yMjRxMCAtMTMuNjcxIDguNzg5IC0yMi40NnQyMi40NiAtOC43ODlsNjIuNDk2IDBxMTMuNjcxIDAgMjIuNDYgOC43ODl0OC43ODkgMjIuNDZsMCA0MDYuMjI0cTAgMTMuNjcxIC04Ljc4OSAyMi40NnQtMjIuNDYgOC43ODlsLTYyLjQ5NiAwcS0xMy42NzEgMCAtMjIuNDYgLTguNzg5dC04Ljc4OSAtMjIuNDZ6bTMxLjI0OCAwbDYyLjQ5NiAwbDAgLTQwNi4yMjRsLTYyLjQ5NiAwbDAgNDA2LjIyNHptMTU2LjI0IDBsMCAtNDA2LjIyNHEwIC0xMy42NzEgOC43ODkgLTIyLjQ2dDIyLjQ2IC04Ljc4OWw2Mi40OTYgMHExMy42NzEgMCAyMi40NiA4Ljc4OXQ4Ljc4OSAyMi40NmwwIDQwNi4yMjRxMCAxMy42NzEgLTguNzg5IDIyLjQ2dC0yMi40NiA4Ljc4OWwtNjIuNDk2IDBxLTEzLjY3MSAwIC0yMi40NiAtOC43ODl0LTguNzg5IC0yMi40NnptMzEuMjQ4IDBsNjIuNDk2IDBsMCAtNDA2LjIyNGwtNjIuNDk2IDBsMCA0MDYuMjI0eiIvPjwvc3ZnPg==" alt="" /></button>
+            </div>
+          </div>
+          <div class="sett-row-body">
+            <div class="field-grid">
+              <div class="field"><label>Name (alias)</label><input type="text" value="Router" /></div>
+              <div class="field"><label>IP address / URL</label><input type="text" value="192.168.0.1" /></div>
+              <div class="field"><label>Interval (seconds)</label><input type="number" value="120" /></div>
+            </div>
+            <div class="field-check">
+              <input type="checkbox" id="pv-te1" checked /><label for="pv-te1">Active</label>
+            </div>
+            <div class="nc-pauses">
+              <p class="sett-subtitle">Ping pauses (exceptions)</p>
+              <p class="sett-hint">During a pause no pings are sent. The protocol gets the filler line "&lt;--- Ping pause ---&gt;" once per pause interval.</p>
+              <div class="nc-pause-row">
+                <div class="nc-pause-days">
+                  <label class="day-check"><input type="checkbox" />Mon</label>
+                  <label class="day-check"><input type="checkbox" />Tue</label>
+                  <label class="day-check"><input type="checkbox" />Wed</label>
+                  <label class="day-check"><input type="checkbox" />Thu</label>
+                  <label class="day-check"><input type="checkbox" />Fri</label>
+                  <label class="day-check"><input type="checkbox" checked />Sat</label>
+                  <label class="day-check"><input type="checkbox" checked />Sun</label>
+                </div>
+                <div class="nc-pause-times">
+                  <label>From <input type="time" value="22:00" /></label>
+                  <label>To <input type="time" value="06:00" /></label>
+                  <button type="button" class="nc-btn">&times; Delete</button>
+                </div>
+              </div>
+              <button type="button" class="add-row">+ Add pause</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="save-bar"><input type="submit" value="Save targets" /></div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       UI 6: SETTINGS - speedtest tab (tool missing = instructions)
+       ============================================================ -->
+  <div class="preview-section">
+    <p class="preview-label">UI 6 &middot; Settings - speedtest times (+ install help when the CLI is missing)</p>
+
+    <section class="sett-panel is-active">
+      <div class="sett-list">
+        <div class="sett-row">
+          <div class="sett-row-body">
+            <p class="sett-hint">The external tool "Speedtest by Ookla" is not installed. This feature is skipped until you install it.</p>
+            <p class="sett-hint"><a href="https://www.speedtest.net/apps/cli">https://www.speedtest.net/apps/cli</a></p>
+            <div class="field-check">
+              <input type="checkbox" id="pv-st" checked /><label for="pv-st">Run speedtests</label>
+            </div>
+            <div class="nc-st-row">
+              <div class="nc-pause-days">
+                <label class="day-check"><input type="checkbox" checked />Mon</label>
+                <label class="day-check"><input type="checkbox" />Tue</label>
+                <label class="day-check"><input type="checkbox" />Wed</label>
+                <label class="day-check"><input type="checkbox" checked />Thu</label>
+                <label class="day-check"><input type="checkbox" />Fri</label>
+                <label class="day-check"><input type="checkbox" />Sat</label>
+                <label class="day-check"><input type="checkbox" />Sun</label>
+              </div>
+              <div class="nc-pause-times">
+                <label>Time <input type="time" value="08:15" /></label>
+                <button type="button" class="nc-btn">&times; Delete</button>
+              </div>
+            </div>
+            <button type="button" class="add-row">+ Add speedtest time</button>
+          </div>
+        </div>
+      </div>
+      <div class="save-bar"><input type="submit" value="Save speedtest times" /></div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       UI 7: SETTINGS - server tab (port, retention, thresholds)
+       ============================================================ -->
+  <div class="preview-section">
+    <p class="preview-label">UI 7 &middot; Settings - server, retention, thresholds</p>
+
+    <section class="sett-panel is-active">
+      <div class="sett-list">
+        <div class="sett-row">
+          <div class="sett-row-body">
+            <div class="sett-subtitle-row"><label class="sett-subtitle">Network port</label></div>
+            <div class="field"><label>Network port</label><input type="number" value="8087" /></div>
+            <p class="sett-hint">Port of the built-in web server. Default: 8087.</p>
+          </div>
+        </div>
+        <div class="sett-row">
+          <div class="sett-row-body">
+            <div class="sett-subtitle-row"><label class="sett-subtitle">Protocol retention (days)</label></div>
+            <div class="field"><label>Protocol retention (days)</label><input type="number" value="90" /></div>
+            <p class="sett-hint">Protocol files older than this many days are deleted automatically (checked once per hour).</p>
+          </div>
+        </div>
+        <div class="sett-row">
+          <div class="sett-row-body">
+            <div class="sett-subtitle-row"><label class="sett-subtitle">Slow threshold (ms)</label></div>
+            <div class="field"><label>Slow threshold (ms)</label><input type="number" value="200" /></div>
+          </div>
+        </div>
+        <div class="sett-row">
+          <div class="sett-row-body">
+            <div class="sett-subtitle-row"><label class="sett-subtitle">Packets per ping</label></div>
+            <div class="field"><label>Packets per ping</label><input type="number" value="5" /></div>
+          </div>
+        </div>
+      </div>
+      <div class="save-bar"><input type="submit" value="Save" /></div>
+    </section>
+  </div>
+
+  <!-- Settings - e-mail tab (daily report) -->
+  <div class="preview-section">
+    <p class="preview-label">UI 8 &middot; Settings - E-Mail (daily report)</p>
+
+    <section class="sett-panel is-active">
+      <div class="sett-list">
+        <div class="sett-row">
+          <div class="sett-row-body">
+            <div class="sett-subtitle-row"><label class="sett-subtitle">Send the daily report e-mail</label></div>
+            <p class="sett-hint">Once per day the dashboard statistics and the complete protocol files of the day are sent as an e-mail (uncompressed ZIP).</p>
+            <label class="field-check"><input type="checkbox" checked /> Send the daily report e-mail</label>
+          </div>
+        </div>
+        <div class="sett-row">
+          <div class="sett-row-body">
+            <div class="sett-subtitle-row"><label class="sett-subtitle">Mail server (SMTP)</label></div>
+            <div class="field-grid">
+              <div class="field"><label>Mail server (SMTP)</label><input type="text" value="smtp.example.com" /></div>
+              <div class="field"><label>Port</label><input type="number" value="587" /></div>
+            </div>
+            <div class="field"><label>Encryption</label>
+              <select><option>Automatic (STARTTLS when the server offers it)</option><option>SSL directly (usually port 465)</option><option>STARTTLS (usually port 587)</option><option>None (plain connection, only for testing)</option></select>
+            </div>
+            <div class="field-grid">
+              <div class="field"><label>Username (empty = no login)</label><input type="text" value="" /></div>
+              <div class="field"><label>Password</label><input type="password" value="" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="sett-row">
+          <div class="sett-row-body">
+            <div class="sett-subtitle-row"><label class="sett-subtitle">Sender address</label></div>
+            <div class="field-grid">
+              <div class="field"><label>Sender address</label><input type="text" value="networkcheck@home.lan" /></div>
+              <div class="field"><label>Recipient</label><input type="text" value="admin@home.lan" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="sett-row">
+          <div class="sett-row-body">
+            <div class="sett-subtitle-row"><label class="sett-subtitle">Subject</label></div>
+            <div class="field-grid">
+              <div class="field"><label>Subject</label><input type="text" value="Network Check report" /></div>
+              <div class="field"><label>Send time</label><input type="text" value="20:00" /></div>
+            </div>
+            <p class="sett-hint">Every day at this time (HH:MM) the background monitor sends the report.</p>
+          </div>
+        </div>
+      </div>
+      <div class="save-bar"><input type="submit" value="Save &amp; send test e-mail" /></div>
+          </div>
+
+      <!-- ========================= USERS ========================= -->
+      <section class="sett-panel">
+        <div class="sett-list">
+          <div class="sett-row">
+            <div class="sett-row-head">
+              <span class="row-title">admin</span>
+            </div>
+            <div class="sett-row-body">
+              <div class="field-grid">
+                <div class="field"><label>Name</label><input type="text" value="admin" /></div>
+                <div class="field"><label>Password</label><input type="password" value="" placeholder="(kept)" /></div>
+              </div>
+              <div class="field-check">
+                <input type="checkbox" id="pv-us1" checked /><label for="pv-us1">May open the settings page</label>
+              </div>
+
+              <div class="sett-subtitle-row" style="margin-top:.8rem">
+                <label class="sett-subtitle">Login</label>
+              </div>
+              <label class="tr-radio">
+                <span>
+                  <input type="radio" name="pv-login-nc" checked>
+                  Show login
+                </span>
+                <span class="tr-desc">Default. Every visit asks for the login first.</span>
+              </label>
+              <label class="tr-radio">
+                <span>
+                  <input type="radio" name="pv-login-nc">
+                  Bypass login
+                </span>
+                <span class="tr-desc">No login: page AND settings open directly.</span>
+              </label>
+              <p class="sett-hint">Only for a trusted home network.</p>
+            </div>
+          </div>
+        </div>
+        <div class="save-bar"><input type="submit" value="Save users" /></div>
+      </section>
+</section>
+  </div>
+
+  <script type="text/javascript">
+    (function(){
+      var btn = document.getElementById('theme-toggle');
+      btn.addEventListener('click', function(){
+        var html = document.documentElement;
+        var next = (html.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      });
+    })();
+  </script>
+
+</body>
+</html>
