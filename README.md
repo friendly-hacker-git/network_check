@@ -59,6 +59,7 @@ packages, no permanent privileges).
 ## Requirements
 
 - Linux with PHP 7.4 or newer (php-cli), standard modules only.
+- PHP modules **`php-mbstring`** and **`php-mysql`**.
 - `ping` (iputils-ping, preinstalled almost everywhere).
 - Optional: the Ookla Speedtest CLI (see below).
 
