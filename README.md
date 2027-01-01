@@ -16,11 +16,11 @@ Made with Open Code (AI) for the world
 
 
 Network Check is a small Linux web app that watches your network
-permanently for checking its quality and identtification of problems:
+permanently for checking its quality and identification of problems:
 
 - **Pings** any number of targets (IP addresses or URLs) at a configurable
   interval per target, with a name (alias) for each. Selected targets can
-  have **pause windows** (fixed days + times) in which no pings are sent -
+  have **pause Windows** (fixed days + times) in which no pings are sent -
   the protocol gets the filler line `<--- Ping pause --->` exactly once per
   pause interval.
 - **Speedtests** with the official Ookla CLI (`speedtest`) at fixed times on
@@ -90,7 +90,7 @@ Six tabs:
 
 | Tab | Contents |
 | --- | --- |
-| **Ping targets** | One row per target: alias, IP/URL, interval (seconds), active flag, and any number of pause windows (weekday checkboxes + from/to time; windows may cross midnight). |
+| **Ping targets** | One row per target: alias, IP/URL, interval (seconds), active flag, and any number of pause Windows (weekday checkboxes + from/to time; Windows may cross midnight). |
 | **Speedtest** | Global on/off, plus rows of "day checkboxes + time" for the measurements. Shows whether the Ookla CLI is installed. |
 | **Server** | Network port, protocol retention (days), slow threshold (ms), packets per ping. |
 | **E-Mail** | Daily report e-mail: SMTP server, port, encryption, login, sender, recipient, subject, send time. Saving sends a test e-mail immediately. |
